@@ -1806,7 +1806,9 @@ h1 {
     min-height: 38px;
   }
 }
-@media (max-width: 365px) {
+@media (max-width: 510px) {
+  .main-nav { overflow-x: auto; }
+  .main-nav button { flex-shrink: 0; }
   .main-nav button svg {
     display: none;
   }

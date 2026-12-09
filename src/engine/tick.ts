@@ -1,9 +1,9 @@
 import { countries, countryIds } from '../data/countries'
 import { elapsedDays, followingDay, monthIndex } from './calendar'
 import { ordered, schedule, type GameEvent } from './events'
-import { HISTORY_LIMIT, type WorldState } from './model'
+import type { WorldState } from './model'
 import { supplyDelivery } from './random'
-import { settleMonth } from './treasury'
+import { settleEconomies } from './economy/month'
 
 function processEvent(world: WorldState, type: GameEvent['type']) {
   switch (type) {
@@ -15,16 +15,9 @@ function processEvent(world: WorldState, type: GameEvent['type']) {
       }
       break
     }
-    case 'monthly-budget': {
-      const month = monthIndex(world.date)
-      for (const id of countryIds) {
-        const economy = world.countries[id].economy
-        const report = settleMonth(world.seed, month, id, economy.treasury)
-        economy.treasury = report.closing
-        if (id === world.player) world.reports = [...world.reports, report].slice(-HISTORY_LIMIT)
-      }
+    case 'monthly-budget':
+      settleEconomies(world, monthIndex(world.date))
       break
-    }
     case 'annual-population':
       for (const id of countryIds) {
         const state = world.countries[id]

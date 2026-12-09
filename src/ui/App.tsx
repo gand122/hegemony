@@ -24,6 +24,7 @@ import { Journal } from './Journal'
 import { Settings } from './Settings'
 import { SystemCatalog, Systems } from './Systems'
 
+const EconomyPage = lazy(() => import('./economy/EconomyPage'))
 const Finances = lazy(() => import('./Finances'))
 type Modal = 'settings' | 'profile' | 'systems' | 'finance' | 'atlas' | null
 export function App() {
@@ -45,6 +46,7 @@ export function App() {
   }
   const title = {
     overview: t.commandCenter,
+    economy: t.economy,
     directory: t.countryDirectory,
     journal: t.eventLog,
     simulation: t.simulation,
@@ -130,9 +132,13 @@ export function App() {
                   expand={() => setModal('atlas')}
                 />
                 <Dossier id={selected} world={world} more={() => setModal('profile')} />
-                <Systems all={() => setModal('systems')} finances={() => setModal('finance')} />
+                <Systems all={() => setModal('systems')} finances={() => navigate('economy')} />
                 <Journal world={world} compact open={() => navigate('journal')} />
               </div>
+            ) : page === 'economy' ? (
+              <Suspense fallback={<p className="opening">{t.loading}</p>}>
+                <EconomyPage world={world} ledger={() => setModal('finance')} />
+              </Suspense>
             ) : page === 'directory' ? (
               <Directory
                 world={world}
@@ -156,7 +162,7 @@ export function App() {
               <span>
                 <span className="footer-brand">HEGEMONY</span>
                 <em />
-                v0.1.0
+                v0.3.0
               </span>
               {page !== 'overview' && (
                 <span>

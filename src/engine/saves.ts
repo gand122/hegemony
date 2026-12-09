@@ -6,14 +6,17 @@ import {
   HISTORY_LIMIT,
   RULESET,
   ledgerMatches,
-  reportSchema,
+  legacyReportSchema,
+  dailyWorldSchema,
   seedSchema,
   worldSchema,
   type WorldState,
 } from './model'
+import { initialEconomy } from './economy/scenario'
+import { countryIds } from '../data/countries'
 import { initialWorld } from './scenario'
 
-export const SAVE_VERSION = 3 as const
+export const SAVE_VERSION = 4 as const
 const current = z.strictObject({ version: z.literal(SAVE_VERSION), state: worldSchema })
 const legacyId = z.enum(originalCountryIds)
 const legacyFields = {
@@ -21,7 +24,7 @@ const legacyFields = {
   seed: seedSchema,
   player: legacyId,
   treasury: z.record(legacyId, amount),
-  reports: z.array(reportSchema).max(HISTORY_LIMIT),
+  reports: z.array(legacyReportSchema).max(HISTORY_LIMIT),
 }
 const v1 = z.strictObject({
   version: z.literal(1),
@@ -49,7 +52,10 @@ export function decodeSave(raw: unknown): WorldState {
   if (version > SAVE_VERSION) throw new GameError('FUTURE_SAVE')
   const meta = z.object({ state: z.object({ ruleset: z.string() }) }).safeParse(raw)
   if (!meta.success) throw new GameError('INVALID_SAVE')
-  if (meta.data.state.ruleset !== (version === SAVE_VERSION ? RULESET : 'foundation-1'))
+  if (
+    meta.data.state.ruleset !==
+    (version === SAVE_VERSION ? RULESET : version === 3 ? 'daily-1' : 'foundation-1')
+  )
     throw new GameError('UNKNOWN_RULESET')
 
   let candidate = raw
@@ -67,6 +73,30 @@ export function decodeSave(raw: unknown): WorldState {
     for (const id of originalCountryIds) world.countries[id].economy.treasury = state.treasury[id]
     world.reports = state.reports
     candidate = { version: SAVE_VERSION, state: world }
+  }
+  if (version === 3) {
+    const old = z.strictObject({ version: z.literal(3), state: dailyWorldSchema }).safeParse(raw)
+    if (!old.success) throw new GameError('INVALID_SAVE')
+    const s = old.data.state
+    const world = initialWorld(s.seed, s.player, s.date)
+    for (const id of countryIds) {
+      const c = s.countries[id]
+      world.countries[id] = {
+        ...c,
+        economy: initialEconomy(id, c.population, c.economy.treasury, c.economy.gdp),
+      }
+    }
+    candidate = {
+      version: SAVE_VERSION,
+      state: {
+        ...world,
+        paused: s.paused,
+        speed: s.speed,
+        rng: s.rng,
+        events: s.events,
+        reports: s.reports,
+      },
+    }
   }
   const decoded = current.safeParse(candidate)
   if (!decoded.success) throw new GameError('INVALID_SAVE')

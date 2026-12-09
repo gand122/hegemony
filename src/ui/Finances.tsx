@@ -67,6 +67,8 @@ export default function Finances({ world }: { world: World }) {
               [t.income, last.income],
               [t.spending, last.spent],
               [t.balance, last.closing - last.opening],
+              ...(last.borrowed ? [[t.eco.borrowed, last.borrowed]] : []),
+              ...(last.repaid ? [[t.eco.repaid, last.repaid]] : []),
             ].map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
@@ -85,7 +87,15 @@ export default function Finances({ world }: { world: World }) {
             </div>
             <div>
               <dt>{t.plannedExpenses}</dt>
-              <dd>{money(countries[world.player].monthlyExpenses)}</dd>
+              <dd>
+                {money(
+                  Math.round(
+                    (countries[world.player].monthlyExpenses *
+                      world.countries[world.player].economy.policy.spending) /
+                      100
+                  )
+                )}
+              </dd>
             </div>
           </dl>
         </>

@@ -4,6 +4,7 @@ import { GameError } from './errors'
 import { worldSchema, type WorldState } from './model'
 import { decodeSave } from './saves'
 import { initialWorld } from './scenario'
+import { decide } from './economy/decisions'
 import { applyDay } from './tick'
 
 export function execute(previous: unknown, input: unknown): WorldState {
@@ -18,6 +19,13 @@ export function execute(previous: unknown, input: unknown): WorldState {
   if (!parsed.success) throw new GameError('INVALID_STATE')
   const world = parsed.data
   switch (command.type) {
+    case 'setPolicy':
+    case 'orderWorks':
+    case 'cancelWorks':
+    case 'signTrade':
+    case 'endTrade':
+      decide(world, command)
+      break
     case 'setSpeed':
       world.speed = command.speed
       break

@@ -1,0 +1,318 @@
+{
+  "version": 3,
+  "state": {
+    "ruleset": "daily-1",
+    "seed": "fixture-v3-economy",
+    "player": "CAN",
+    "date": {
+      "year": 2027,
+      "month": 2,
+      "day": 2
+    },
+    "paused": true,
+    "speed": 1,
+    "rng": {
+      "x": 149794193,
+      "y": 58006843,
+      "z": 1152369449,
+      "w": -509166454
+    },
+    "countries": {
+      "RUS": {
+        "id": "RUS",
+        "politics": {
+          "regime": "semi-presidential",
+          "stability": 68
+        },
+        "economy": {
+          "gdp": 2240000,
+          "treasury": 188162
+        },
+        "population": 146200000,
+        "resources": {
+          "energyReserve": 76
+        },
+        "technologyPotential": 62,
+        "militaryPotential": 82
+      },
+      "CHN": {
+        "id": "CHN",
+        "politics": {
+          "regime": "single-party",
+          "stability": 76
+        },
+        "economy": {
+          "gdp": 17900000,
+          "treasury": 766261
+        },
+        "population": 1402000000,
+        "resources": {
+          "energyReserve": 59
+        },
+        "technologyPotential": 84,
+        "militaryPotential": 78
+      },
+      "USA": {
+        "id": "USA",
+        "politics": {
+          "regime": "presidential",
+          "stability": 63
+        },
+        "economy": {
+          "gdp": 28100000,
+          "treasury": 585456
+        },
+        "population": 342000000,
+        "resources": {
+          "energyReserve": 56
+        },
+        "technologyPotential": 89,
+        "militaryPotential": 88
+      },
+      "DEU": {
+        "id": "DEU",
+        "politics": {
+          "regime": "parliamentary",
+          "stability": 74
+        },
+        "economy": {
+          "gdp": 4550000,
+          "treasury": 218738
+        },
+        "population": 83600000,
+        "resources": {
+          "energyReserve": 46
+        },
+        "technologyPotential": 84,
+        "militaryPotential": 56
+      },
+      "IND": {
+        "id": "IND",
+        "politics": {
+          "regime": "parliamentary",
+          "stability": 62
+        },
+        "economy": {
+          "gdp": 3900000,
+          "treasury": 163485
+        },
+        "population": 1440000000,
+        "resources": {
+          "energyReserve": 49
+        },
+        "technologyPotential": 60,
+        "militaryPotential": 67
+      },
+      "BRA": {
+        "id": "BRA",
+        "politics": {
+          "regime": "presidential",
+          "stability": 59
+        },
+        "economy": {
+          "gdp": 2170000,
+          "treasury": 104163
+        },
+        "population": 216000000,
+        "resources": {
+          "energyReserve": 69
+        },
+        "technologyPotential": 53,
+        "militaryPotential": 49
+      },
+      "FRA": {
+        "id": "FRA",
+        "politics": {
+          "regime": "semi-presidential",
+          "stability": 67
+        },
+        "economy": {
+          "gdp": 3060000,
+          "treasury": 141951
+        },
+        "population": 68000000,
+        "resources": {
+          "energyReserve": 57
+        },
+        "technologyPotential": 78,
+        "militaryPotential": 65
+      },
+      "GBR": {
+        "id": "GBR",
+        "politics": {
+          "regime": "constitutional-monarchy",
+          "stability": 66
+        },
+        "economy": {
+          "gdp": 3350000,
+          "treasury": 156373
+        },
+        "population": 69000000,
+        "resources": {
+          "energyReserve": 52
+        },
+        "technologyPotential": 80,
+        "militaryPotential": 63
+      },
+      "JPN": {
+        "id": "JPN",
+        "politics": {
+          "regime": "constitutional-monarchy",
+          "stability": 77
+        },
+        "economy": {
+          "gdp": 4250000,
+          "treasury": 270941
+        },
+        "population": 123000000,
+        "resources": {
+          "energyReserve": 42
+        },
+        "technologyPotential": 88,
+        "militaryPotential": 56
+      },
+      "KOR": {
+        "id": "KOR",
+        "politics": {
+          "regime": "presidential",
+          "stability": 70
+        },
+        "economy": {
+          "gdp": 1810000,
+          "treasury": 97319
+        },
+        "population": 51700000,
+        "resources": {
+          "energyReserve": 45
+        },
+        "technologyPotential": 86,
+        "militaryPotential": 59
+      },
+      "TUR": {
+        "id": "TUR",
+        "politics": {
+          "regime": "presidential",
+          "stability": 61
+        },
+        "economy": {
+          "gdp": 1140000,
+          "treasury": 63206
+        },
+        "population": 86000000,
+        "resources": {
+          "energyReserve": 51
+        },
+        "technologyPotential": 59,
+        "militaryPotential": 63
+      },
+      "IDN": {
+        "id": "IDN",
+        "politics": {
+          "regime": "presidential",
+          "stability": 65
+        },
+        "economy": {
+          "gdp": 1420000,
+          "treasury": 78380
+        },
+        "population": 281000000,
+        "resources": {
+          "energyReserve": 66
+        },
+        "technologyPotential": 49,
+        "militaryPotential": 45
+      },
+      "AUS": {
+        "id": "AUS",
+        "politics": {
+          "regime": "constitutional-monarchy",
+          "stability": 76
+        },
+        "economy": {
+          "gdp": 1690000,
+          "treasury": 94824
+        },
+        "population": 27000000,
+        "resources": {
+          "energyReserve": 74
+        },
+        "technologyPotential": 70,
+        "militaryPotential": 50
+      },
+      "CAN": {
+        "id": "CAN",
+        "politics": {
+          "regime": "constitutional-monarchy",
+          "stability": 73
+        },
+        "economy": {
+          "gdp": 2180000,
+          "treasury": 116743
+        },
+        "population": 40500000,
+        "resources": {
+          "energyReserve": 75
+        },
+        "technologyPotential": 73,
+        "militaryPotential": 48
+      },
+      "MEX": {
+        "id": "MEX",
+        "politics": {
+          "regime": "presidential",
+          "stability": 61
+        },
+        "economy": {
+          "gdp": 1660000,
+          "treasury": 88832
+        },
+        "population": 130000000,
+        "resources": {
+          "energyReserve": 59
+        },
+        "technologyPotential": 56,
+        "militaryPotential": 43
+      },
+      "ZAF": {
+        "id": "ZAF",
+        "politics": {
+          "regime": "parliamentary",
+          "stability": 60
+        },
+        "economy": {
+          "gdp": 425000,
+          "treasury": 27644
+        },
+        "population": 62000000,
+        "resources": {
+          "energyReserve": 65
+        },
+        "technologyPotential": 51,
+        "militaryPotential": 42
+      }
+    },
+    "events": [
+      {
+        "type": "weekly-supply",
+        "dueDay": 35
+      },
+      {
+        "type": "monthly-budget",
+        "dueDay": 59
+      },
+      {
+        "type": "annual-population",
+        "dueDay": 365
+      }
+    ],
+    "reports": [
+      {
+        "turn": 1,
+        "opening": 118000,
+        "income": 31243,
+        "spent": 32500,
+        "closing": 116743
+      }
+    ]
+  }
+}
