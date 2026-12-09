@@ -5,7 +5,7 @@ async function open(page: Page) {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Командный центр' })).toBeVisible()
 }
-const advance = (p: Page) => p.getByRole('button', { name: 'Следующий ход' }).click()
+const advance = (p: Page) => p.getByRole('button', { name: 'Завершить месяц' }).click()
 const date = (p: Page) => p.getByTestId('game-date')
 
 test('локальный запуск, расчёт в Worker, журнал и загрузка после перезагрузки', async ({
@@ -54,7 +54,7 @@ test('атлас, выбор страны и справочник систем',
   )
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Все системы' }).click()
-  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(8)
+  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(6)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Государства', exact: true }).click()
   await page.getByRole('textbox', { name: 'Найти государство' }).fill('Берлин')

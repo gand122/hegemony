@@ -9,10 +9,12 @@ import {
   Flag,
   Focus,
 } from 'lucide-react'
+import { connectClock } from '../app/clock'
+import { Simulation } from './Simulation'
 import { useSession } from '../app/store'
 import type { CountryId } from '../data/countries'
-import { calendarAt, HORIZON_YEAR, START_YEAR } from '../engine/calendar'
-import { dateLabel, t } from '../i18n'
+import { elapsedDays, monthIndex, HORIZON_YEAR, START_YEAR } from '../engine/calendar'
+import { formatGameDate, t } from '../i18n'
 import { Atlas } from './Atlas'
 import { Dialog } from './Dialog'
 import { Directory } from './Directory'
@@ -33,6 +35,7 @@ export function App() {
   useEffect(() => {
     void open()
   }, [open])
+  useEffect(connectClock, [])
   const selected = selection ?? world?.player ?? 'RUS'
   function navigate(next: Page) {
     setPage(next)
@@ -40,8 +43,13 @@ export function App() {
     setModal(null)
     window.scrollTo(0, 0)
   }
-  const title =
-    page === 'overview' ? t.commandCenter : page === 'directory' ? t.countryDirectory : t.eventLog
+  const title = {
+    overview: t.commandCenter,
+    directory: t.countryDirectory,
+    journal: t.eventLog,
+    simulation: t.simulation,
+  }[page]
+  const showPause = world && !world.paused && page !== 'simulation'
   return (
     <>
       <Header
@@ -83,28 +91,36 @@ export function App() {
                 <h1>{title}</h1>
               </div>
               <div className="turn-controls">
-                <div className="date-box tabular-nums" aria-live="polite" aria-atomic="true">
+                <div
+                  className="date-box tabular-nums"
+                  aria-live={world.paused ? 'polite' : 'off'}
+                  aria-atomic="true"
+                >
                   <CalendarDays size={18} />
                   <div>
-                    <strong data-testid="game-date">{dateLabel(world.turn, true)}</strong>
+                    <strong data-testid="game-date">{formatGameDate(world.date)}</strong>
                     <small>
-                      {t.turn} <span>{String(world.turn + 1).padStart(3, '0')}</span>
+                      {t.turn} <span>{String(elapsedDays(world.date) + 1).padStart(3, '0')}</span>
                     </small>
                   </div>
                 </div>
                 <button
                   className="primary next-turn"
-                  disabled={busy || !!error}
-                  onClick={() => void dispatch({ type: 'advance', expectedTurn: world.turn })}
+                  disabled={busy || !!error || (!world.paused && !showPause)}
+                  onClick={() =>
+                    void dispatch(
+                      showPause
+                        ? { type: 'setPaused', paused: true }
+                        : { type: 'advance', expectedTurn: monthIndex(world.date) }
+                    )
+                  }
                 >
-                  {busy ? t.computing : t.advance}
+                  {showPause ? t.pauseClock : t.advance}
                   <ChevronRight size={17} />
                 </button>
               </div>
             </div>
-            {calendarAt(world.turn).year > HORIZON_YEAR && (
-              <p className="section-note">{t.afterHorizon}</p>
-            )}
+            {world.date.year > HORIZON_YEAR && <p className="section-note">{t.afterHorizon}</p>}
             {page === 'overview' ? (
               <div className="overview">
                 <Atlas
@@ -123,6 +139,14 @@ export function App() {
                 inspect={(id) => {
                   select(id)
                   setModal('profile')
+                }}
+              />
+            ) : page === 'simulation' ? (
+              <Simulation
+                world={world}
+                onImported={() => {
+                  select(null)
+                  setFocus(null)
                 }}
               />
             ) : (

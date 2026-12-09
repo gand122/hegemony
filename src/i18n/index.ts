@@ -1,5 +1,5 @@
 import { ru } from './ru'
-import { calendarAt } from '../engine/calendar'
+import { calendarAt, type GameDate } from '../engine/calendar'
 
 // Для новой локали добавьте словарь с той же структурой и выберите его здесь.
 export type Messages = typeof ru
@@ -16,7 +16,10 @@ export function people(value: number) {
     ? number(value / 1_000_000_000) + ' ' + t.bln
     : number(value / 1_000_000) + ' ' + t.mln
 }
-export function dateLabel(turn: number, full = false) {
+export function formatGameDate({ year, month, day }: GameDate) {
+  return String(day).padStart(2, '0') + ' ' + t.months[month - 1] + ' ' + year
+}
+export function dateLabel(turn: number) {
   const { month, year } = calendarAt(turn)
-  return full ? '01 ' + t.months[month - 1] + ' ' + year : t.monthNames[month - 1] + ' ' + year
+  return t.monthNames[month - 1] + ' ' + year
 }

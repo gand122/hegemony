@@ -16,10 +16,21 @@ async function slotVersion(page: Page, fixture: 'read' | 'legacy' | 'future') {
           request.onsuccess = () => {
             const row = request.result
             if (mode === 'legacy') {
-              const { turn, ...oldFields } = row.save.state
+              const { date, countries, player, reports, seed } = row.save.state
+              const ids = ['RUS', 'CHN', 'USA', 'DEU', 'IND', 'BRA']
               row.save = {
                 version: 1,
-                state: { ...oldFields, year: 2027 + Math.floor(turn / 12), month: (turn % 12) + 1 },
+                state: {
+                  ruleset: 'foundation-1',
+                  seed,
+                  player,
+                  reports,
+                  treasury: Object.fromEntries(
+                    ids.map((id) => [id, countries[id].economy.treasury])
+                  ),
+                  year: date.year,
+                  month: date.month,
+                },
               }
               table.put(row)
             }
@@ -45,13 +56,13 @@ async function slotVersion(page: Page, fixture: 'read' | 'legacy' | 'future') {
 
 test('миграция активного слота исполняется при штатной загрузке', async ({ page }) => {
   await page.goto('/')
-  const next = page.getByRole('button', { name: 'Следующий ход' })
+  const next = page.getByRole('button', { name: 'Завершить месяц' })
   await next.click()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
   await slotVersion(page, 'legacy')
   await page.reload()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
-  expect(await slotVersion(page, 'read')).toBe(2)
+  expect(await slotVersion(page, 'read')).toBe(3)
   await next.click()
   await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
 })
@@ -62,7 +73,7 @@ test('несовместимое сохранение переживает за�
   await slotVersion(page, 'future')
   await page.reload()
   await expect(page.getByRole('alert')).toContainText('более новой версии игры')
-  await expect(page.getByRole('button', { name: 'Следующий ход' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Завершить месяц' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Прочитать сохранение ещё раз' }).click()
   await expect(page.getByRole('alert')).toContainText('более новой версии игры')
   expect(await slotVersion(page, 'read')).toBe(99)
@@ -78,11 +89,11 @@ test('ошибка записи не публикует и не сохраняе
       },
     })
   })
-  await page.getByRole('button', { name: 'Следующий ход' }).click()
+  await page.getByRole('button', { name: 'Завершить месяц' }).click()
   await expect(page.getByRole('alert')).toContainText('IndexedDB')
   await expect(page.getByTestId('game-date')).toHaveText('01 января 2027')
   await page.reload()
   await expect(page.getByTestId('game-date')).toHaveText('01 января 2027')
-  await page.getByRole('button', { name: 'Следующий ход' }).click()
+  await page.getByRole('button', { name: 'Завершить месяц' }).click()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
 })

@@ -49,7 +49,7 @@ export function Identity({ id, player }: { id: CountryId; player: CountryId }) {
   )
 }
 export function Dossier({ id, world, more }: { id: CountryId; world: World; more: () => void }) {
-  const c = countries[id]
+  const c = world.countries[id]
   return (
     <section className="panel dossier-panel" aria-label={t.dossier}>
       <div className="panel-head">
@@ -73,14 +73,14 @@ export function Dossier({ id, world, more }: { id: CountryId; world: World; more
             <ChartNoAxesCombined />
             {t.gdp}
           </dt>
-          <dd>{money(c.gdp)}</dd>
+          <dd>{money(c.economy.gdp)}</dd>
         </div>
         <div>
           <dt>
             <Wallet />
             {t.treasury}
           </dt>
-          <dd>{money(world.treasury[id])}</dd>
+          <dd>{money(c.economy.treasury)}</dd>
         </div>
       </dl>
       <div className="stability">
@@ -90,19 +90,19 @@ export function Dossier({ id, world, more }: { id: CountryId; world: World; more
             {t.stability}
           </span>
           <b>
-            {c.stability}
+            {c.politics.stability}
             <small> / 100</small>
           </b>
         </div>
         <div
           role="meter"
           aria-label={t.stability}
-          aria-valuenow={c.stability}
+          aria-valuenow={c.politics.stability}
           aria-valuemin={0}
           aria-valuemax={100}
           className="meter"
         >
-          <i style={{ width: c.stability + '%' }} />
+          <i style={{ width: c.politics.stability + '%' }} />
         </div>
       </div>
       <div className="dossier-bottom">
@@ -117,19 +117,23 @@ export function Dossier({ id, world, more }: { id: CountryId; world: World; more
 }
 
 export function Profile({ id, world }: { id: CountryId; world: World }) {
-  const c = countries[id]
+  const c = world.countries[id]
   return (
     <div className="profile">
       <Identity id={id} player={world.player} />
       <dl className="detail-list">
         {[
           [t.government, t.countries[id].government],
+          [t.regime, t.regimes[c.politics.regime]],
           [t.population, people(c.population)],
-          [t.gdp, money(c.gdp)],
-          [t.treasury, money(world.treasury[id])],
-          [t.stability, c.stability + ' / 100'],
-          [t.baseRevenue, money(c.monthlyRevenue) + ' ' + t.perMonth],
-          [t.plannedExpenses, money(c.monthlyExpenses) + ' ' + t.perMonth],
+          [t.gdp, money(c.economy.gdp)],
+          [t.treasury, money(c.economy.treasury)],
+          [t.stability, c.politics.stability + ' / 100'],
+          [t.energyReserve, c.resources.energyReserve + ' / 100'],
+          [t.techPotential, c.technologyPotential + ' / 100'],
+          [t.militaryPotential, c.militaryPotential + ' / 100'],
+          [t.baseRevenue, money(countries[id].monthlyRevenue) + ' ' + t.perMonth],
+          [t.plannedExpenses, money(countries[id].monthlyExpenses) + ' ' + t.perMonth],
         ].map(([label, value]) => (
           <div key={label}>
             <dt>{label}</dt>

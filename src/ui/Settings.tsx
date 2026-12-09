@@ -72,7 +72,7 @@ export function Settings({ world, done }: { world: World; done: (id: CountryId) 
             </div>
             <div>
               <dt>{t.turnLength}</dt>
-              <dd>{t.oneMonth}</dd>
+              <dd>{t.oneDay}</dd>
             </div>
             <div>
               <dt>{t.saveFormat}</dt>

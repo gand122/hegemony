@@ -1,38 +1,46 @@
-import { countries, countryIds, type CountryId } from '../data/countries'
+import { elapsedDays, monthIndex } from './calendar'
 import { commandSchema } from './commands'
 import { GameError } from './errors'
-import { HISTORY_LIMIT, RULESET, worldSchema, type World } from './model'
+import { worldSchema, type WorldState } from './model'
 import { decodeSave } from './saves'
-import { settleMonth } from './treasury'
+import { initialWorld } from './scenario'
+import { applyDay } from './tick'
 
-export function execute(previous: unknown, input: unknown): World {
+export function execute(previous: unknown, input: unknown): WorldState {
   const cmd = commandSchema.safeParse(input)
   if (!cmd.success) throw new GameError('INVALID_COMMAND')
   const command = cmd.data
   if (command.type === 'restore') return decodeSave(command.save)
-  if (command.type === 'start') {
-    const treasury = Object.fromEntries(countryIds.map((id) => [id, countries[id].initialTreasury]))
-    return worldSchema.parse({
-      ruleset: RULESET,
-      seed: command.seed,
-      player: command.player,
-      turn: 0,
-      treasury,
-      reports: [],
-    })
-  }
+  if (command.type === 'start') return worldSchema.parse(initialWorld(command.seed, command.player))
   if (previous == null) throw new GameError('NO_CAMPAIGN')
+  // Zod возвращает отдельный снимок. Ошибка в любой фазе оставляет исходный мир целым.
   const parsed = worldSchema.safeParse(previous)
   if (!parsed.success) throw new GameError('INVALID_STATE')
-  const before = parsed.data
-  if (command.expectedTurn !== before.turn) throw new GameError('STALE_TURN')
-  const turn = before.turn + 1
-  const treasury: Record<CountryId, number> = { ...before.treasury }
-  let reports = before.reports
-  for (const id of countryIds) {
-    const report = settleMonth(before.seed, turn, id, treasury[id])
-    treasury[id] = report.closing
-    if (id === before.player) reports = [...reports, report].slice(-HISTORY_LIMIT)
+  const world = parsed.data
+  switch (command.type) {
+    case 'setSpeed':
+      world.speed = command.speed
+      break
+    case 'setPaused':
+      world.paused = command.paused
+      break
+    case 'stepDay':
+    case 'tick':
+      if (command.expectedDay !== elapsedDays(world.date)) throw new GameError('STALE_TURN')
+      if (world.paused !== (command.type === 'stepDay')) throw new GameError('INVALID_COMMAND')
+      applyDay(world)
+      break
+    case 'advance':
+      if (command.expectedTurn !== monthIndex(world.date)) throw new GameError('STALE_TURN')
+      if (!world.paused) throw new GameError('INVALID_COMMAND')
+      do {
+        applyDay(world)
+      } while (world.date.day !== 1)
   }
-  return worldSchema.parse({ ...before, turn, treasury, reports })
+  return worldSchema.parse(world)
 }
+
+export type { CountryState, WorldState } from './model'
+export type { GameDate } from './calendar'
+export type { GameCommand } from './commands'
+export type { GameEvent } from './events'

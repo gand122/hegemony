@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, MapPin, Search } from 'lucide-react'
-import { countries, countryIds, type CountryId } from '../data/countries'
+import { countryIds, type CountryId } from '../data/countries'
 import type { World } from '../engine/model'
 import { t, money, people } from '../i18n'
 import { FlagImage } from './Dossier'
@@ -44,11 +44,11 @@ export function Directory({ world, inspect }: { world: World; inspect: (id: Coun
             <dl>
               <div>
                 <dt>{t.population}</dt>
-                <dd>{people(countries[id].population)}</dd>
+                <dd>{people(world.countries[id].population)}</dd>
               </div>
               <div>
                 <dt>{t.treasury}</dt>
-                <dd>{money(world.treasury[id])}</dd>
+                <dd>{money(world.countries[id].economy.treasury)}</dd>
               </div>
             </dl>
             {world.player === id && <span className="directory-player">{t.playerCountry}</span>}

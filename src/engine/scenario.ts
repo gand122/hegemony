@@ -1,0 +1,37 @@
+import { countries, countryIds, type CountryId } from '../data/countries'
+import { START_DATE, elapsedDays, type GameDate } from './calendar'
+import { pendingEvents } from './events'
+import { RULESET, type CountryState, type WorldState } from './model'
+import { initialSupplyRandom } from './random'
+
+export function initialWorld(
+  seed: string,
+  player: CountryId,
+  date: GameDate = { ...START_DATE }
+): WorldState {
+  const states = {} as Record<CountryId, CountryState>
+  for (const id of countryIds) {
+    const c = countries[id]
+    states[id] = {
+      id,
+      politics: { regime: c.regime, stability: c.stability },
+      economy: { gdp: c.gdp, treasury: c.initialTreasury },
+      population: c.population,
+      resources: { energyReserve: c.energyReserve },
+      technologyPotential: c.technologyPotential,
+      militaryPotential: c.militaryPotential,
+    }
+  }
+  return {
+    ruleset: RULESET,
+    seed,
+    player,
+    date,
+    countries: states,
+    paused: true,
+    speed: 1,
+    rng: initialSupplyRandom(seed, elapsedDays(date)),
+    events: pendingEvents(date),
+    reports: [],
+  }
+}

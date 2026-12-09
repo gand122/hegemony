@@ -7,6 +7,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { monthIndex } from '../engine/calendar'
 import { countries } from '../data/countries'
 import type { World } from '../engine/model'
 import { dateLabel, money, t } from '../i18n'
@@ -25,9 +26,9 @@ export default function Finances({ world }: { world: World }) {
       <p className="eyebrow">
         {t.countries[world.player].name} · {t.accounting}
       </p>
-      <h3>{money(world.treasury[world.player])}</h3>
+      <h3>{money(world.countries[world.player].economy.treasury)}</h3>
       <span className="subtle">
-        {t.treasury} · {dateLabel(world.turn)}
+        {t.treasury} · {dateLabel(monthIndex(world.date))}
       </span>
       {last ? (
         <>
