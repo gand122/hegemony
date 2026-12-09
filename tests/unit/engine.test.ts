@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { countries, countryIds, dataKind } from '../../src/data/countries'
 import { industries } from '../../src/data/industries'
 import { technologies } from '../../src/data/technologies'
-import { calendarAt } from '../../src/engine/calendar'
+import { calendarAt, monthIndex } from '../../src/engine/calendar'
 import { execute } from '../../src/engine/engine'
 import { HISTORY_LIMIT, worldSchema, type World } from '../../src/engine/model'
 import { settleMonth } from '../../src/engine/treasury'
 
 // Условные игровые данные для проверки foundation-1.
 const start = (seed = 'fixture-a') => execute(null, { type: 'start', player: 'RUS', seed })
-const next = (s: World) => execute(s, { type: 'advance', expectedTurn: s.turn })
+const next = (s: World) => execute(s, { type: 'advance', expectedTurn: monthIndex(s.date) })
 function run(count: number, seed?: string) {
   let world = start(seed)
   for (let i = 0; i < count; i++) world = next(world)
@@ -17,15 +17,15 @@ function run(count: number, seed?: string) {
 }
 
 describe('Команды и календарь', () => {
-  it('первый день, шесть полных казначейств и независимые снимки', () => {
+  it('первый день, шестнадцать полных казначейств и независимые снимки', () => {
     const world = start()
     const original = structuredClone(world)
     const result = next(world)
-    expect(calendarAt(world.turn)).toEqual({ year: 2027, month: 1 })
-    expect(Object.keys(world.treasury)).toHaveLength(6)
+    expect(world.date).toEqual({ year: 2027, month: 1, day: 1 })
+    expect(Object.keys(world.countries)).toHaveLength(16)
     expect(world).toEqual(original)
-    expect(result.turn).toBe(1)
-    expect(result.treasury).not.toBe(world.treasury)
+    expect(monthIndex(result.date)).toBe(1)
+    expect(result.countries).not.toBe(world.countries)
   })
   it.each([
     { type: 'start', player: 'XX', seed: 'a' },
@@ -45,11 +45,11 @@ describe('Команды и календарь', () => {
   it('нормализует seed при создании', () => expect(start('  мир  ').seed).toBe('мир'))
   it('проходит декабрь 2070 года и сохраняет непрерывный журнал', () => {
     const dec = run(527)
-    expect(calendarAt(dec.turn)).toEqual({ year: 2070, month: 12 })
+    expect(calendarAt(monthIndex(dec.date))).toEqual({ year: 2070, month: 12 })
     const jan = next(dec)
-    expect(calendarAt(jan.turn)).toEqual({ year: 2071, month: 1 })
+    expect(calendarAt(monthIndex(jan.date))).toEqual({ year: 2071, month: 1 })
     expect(jan.reports).toHaveLength(HISTORY_LIMIT)
-    expect(jan.reports[0]?.turn).toBe(jan.turn - HISTORY_LIMIT + 1)
+    expect(jan.reports[0]?.turn).toBe(monthIndex(jan.date) - HISTORY_LIMIT + 1)
     expect(worldSchema.safeParse(jan).success).toBe(true)
   })
   it.each([-1, 0.2, NaN, Infinity])('отклоняет номер месяца %s', (invalid) => {
@@ -60,7 +60,9 @@ describe('Команды и календарь', () => {
 describe('Численные инварианты и воспроизведение', () => {
   it('одинаковый журнал команд воспроизводит все остатки и отчёты', () => {
     expect(run(40, 'fixture-a')).toEqual(run(40, 'fixture-a'))
-    expect(run(40, 'fixture-a').treasury).not.toEqual(run(40, 'fixture-b').treasury)
+    expect(run(40, 'fixture-a').countries.RUS.economy.treasury).not.toEqual(
+      run(40, 'fixture-b').countries.RUS.economy.treasury
+    )
   })
   it('закрепляет контрольный результат первого месяца', () => {
     expect(run(1, 'HEGEMONY-2027').reports[0]).toEqual({
@@ -88,16 +90,15 @@ describe('Численные инварианты и воспроизведен�
     'отклоняет недопустимый остаток %s',
     (invalid) => {
       const original = start()
-      expect(() => next({ ...original, treasury: { ...original.treasury, RUS: invalid } })).toThrow(
-        'INVALID_STATE'
-      )
+      original.countries.RUS.economy.treasury = invalid
+      expect(() => next(original)).toThrow('INVALID_STATE')
     }
   )
   it('отклоняет результат сложения с потерей точности', () => {
     const world = start()
-    world.treasury.RUS = Number.MAX_SAFE_INTEGER
+    world.countries.RUS.economy.treasury = Number.MAX_SAFE_INTEGER
     expect(() => next(world)).toThrow()
-    expect(world.turn).toBe(0)
+    expect(monthIndex(world.date)).toBe(0)
   })
   it('определения отраслей и технологий ссылаются на известные записи', () => {
     expect(industries.dataKind).toBe(dataKind)

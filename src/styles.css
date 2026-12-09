@@ -1484,7 +1484,8 @@ h1 {
     width: 100%;
     height: 40px;
     margin-top: 7px;
-    gap: 15px;
+    justify-content: space-between;
+    gap: 0;
   }
   .main-nav button {
     padding: 0 3px;
@@ -1704,5 +1705,109 @@ h1 {
   *::after {
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.simulation-body {
+  padding: 18px 20px;
+}
+.sim-actions,
+.sim-speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sim-speed {
+  margin: 20px 0 0;
+  border: 0;
+  padding: 0;
+}
+.sim-speed legend,
+.sim-country {
+  color: var(--muted);
+  font-size: 12px;
+}
+.sim-speed legend {
+  margin-bottom: 7px;
+}
+.sim-speed button {
+  min-width: 46px;
+  min-height: 32px;
+  font-family: var(--mono);
+}
+.sim-speed [aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.sim-events {
+  list-style: none;
+  padding: 6px 20px;
+}
+.sim-events li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sim-events li:last-child {
+  border-bottom: 0;
+}
+.sim-events strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.sim-events span {
+  font: 11px var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sim-country {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.sim-country select {
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--text);
+  border-radius: 4px;
+}
+.sim-files {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+}
+.import-review {
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.sim-grid .data-note {
+  margin-bottom: 0;
+}
+@media (max-width: 690px) {
+  .sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .simulation-body {
+    padding: 14px;
+  }
+  .sim-actions button {
+    min-height: 38px;
+  }
+}
+@media (max-width: 365px) {
+  .main-nav button svg {
+    display: none;
   }
 }

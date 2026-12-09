@@ -87,6 +87,11 @@ export function Systems({ all, finances }: { all: () => void; finances: () => vo
 }
 
 export function SystemCatalog() {
+  const active: Partial<Record<SystemId, string>> = {
+    economy: t.accounting,
+    society: t.populationUpdate,
+    resources: t.energyReserve,
+  }
   return (
     <div className="system-list">
       {(Object.keys(systemIcons) as SystemId[]).map((id) => {
@@ -100,8 +105,8 @@ export function SystemCatalog() {
               <h3>{t.systems[id].name}</h3>
               <p>{t.systems[id].detail}</p>
             </div>
-            <span className={'status-tag ' + (id === 'economy' ? 'gold' : '')}>
-              {id === 'economy' ? t.accounting : t.unavailable}
+            <span className={'status-tag ' + (active[id] ? 'gold' : '')}>
+              {active[id] ?? t.unavailable}
             </span>
           </article>
         )

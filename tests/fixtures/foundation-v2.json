@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "state": {
+    "ruleset": "foundation-1",
+    "seed": "fixture-migration",
+    "player": "BRA",
+    "turn": 2,
+    "treasury": {
+      "RUS": 189905,
+      "CHN": 771109,
+      "USA": 587092,
+      "DEU": 219153,
+      "IND": 163356,
+      "BRA": 102377
+    },
+    "reports": [
+      {
+        "turn": 1,
+        "opening": 104500,
+        "income": 27636,
+        "spent": 28700,
+        "closing": 103436
+      },
+      {
+        "turn": 2,
+        "opening": 103436,
+        "income": 27641,
+        "spent": 28700,
+        "closing": 102377
+      }
+    ]
+  }
+}

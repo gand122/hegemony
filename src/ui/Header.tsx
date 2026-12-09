@@ -1,7 +1,7 @@
-import { BookOpen, Flag, LayoutDashboard, Settings2 } from 'lucide-react'
+import { BookOpen, Flag, Gauge, LayoutDashboard, Settings2 } from 'lucide-react'
 import { t } from '../i18n'
 
-export type Page = 'overview' | 'directory' | 'journal'
+export type Page = 'overview' | 'directory' | 'journal' | 'simulation'
 export function Header({
   page,
   navigate,
@@ -17,6 +17,7 @@ export function Header({
     { id: 'overview', icon: LayoutDashboard },
     { id: 'directory', icon: Flag },
     { id: 'journal', icon: BookOpen },
+    { id: 'simulation', icon: Gauge },
   ] as const
   return (
     <header className="topbar">

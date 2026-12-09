@@ -1,0 +1,293 @@
+{
+  "dataKind": "fictional-game-data",
+  "countries": {
+    "RUS": {
+      "flag": "ru",
+      "capitalPosition": [
+        37.62,
+        55.75
+      ],
+      "population": 146200000,
+      "gdp": 2240000,
+      "initialTreasury": 186400,
+      "monthlyRevenue": 24500,
+      "monthlyExpenses": 23100,
+      "stability": 68,
+      "regime": "semi-presidential",
+      "energyReserve": 82,
+      "technologyPotential": 62,
+      "militaryPotential": 82,
+      "populationTargetPercent": 98
+    },
+    "CHN": {
+      "flag": "cn",
+      "capitalPosition": [
+        116.41,
+        39.9
+      ],
+      "population": 1402000000,
+      "gdp": 17900000,
+      "initialTreasury": 762000,
+      "monthlyRevenue": 235000,
+      "monthlyExpenses": 229000,
+      "stability": 76,
+      "regime": "single-party",
+      "energyReserve": 65,
+      "technologyPotential": 84,
+      "militaryPotential": 78,
+      "populationTargetPercent": 97
+    },
+    "USA": {
+      "flag": "us",
+      "capitalPosition": [
+        -77.04,
+        38.91
+      ],
+      "population": 342000000,
+      "gdp": 28100000,
+      "initialTreasury": 596000,
+      "monthlyRevenue": 420000,
+      "monthlyExpenses": 425000,
+      "stability": 63,
+      "regime": "presidential",
+      "energyReserve": 62,
+      "technologyPotential": 89,
+      "militaryPotential": 88,
+      "populationTargetPercent": 106
+    },
+    "DEU": {
+      "flag": "de",
+      "capitalPosition": [
+        13.41,
+        52.52
+      ],
+      "population": 83600000,
+      "gdp": 4550000,
+      "initialTreasury": 218000,
+      "monthlyRevenue": 68700,
+      "monthlyExpenses": 67900,
+      "stability": 74,
+      "regime": "parliamentary",
+      "energyReserve": 52,
+      "technologyPotential": 84,
+      "militaryPotential": 56,
+      "populationTargetPercent": 99
+    },
+    "IND": {
+      "flag": "in",
+      "capitalPosition": [
+        77.21,
+        28.61
+      ],
+      "population": 1440000000,
+      "gdp": 3900000,
+      "initialTreasury": 162000,
+      "monthlyRevenue": 41800,
+      "monthlyExpenses": 41000,
+      "stability": 62,
+      "regime": "parliamentary",
+      "energyReserve": 55,
+      "technologyPotential": 60,
+      "militaryPotential": 67,
+      "populationTargetPercent": 113
+    },
+    "BRA": {
+      "flag": "br",
+      "capitalPosition": [
+        -47.88,
+        -15.79
+      ],
+      "population": 216000000,
+      "gdp": 2170000,
+      "initialTreasury": 104500,
+      "monthlyRevenue": 28200,
+      "monthlyExpenses": 28700,
+      "stability": 59,
+      "regime": "presidential",
+      "energyReserve": 75,
+      "technologyPotential": 53,
+      "militaryPotential": 49,
+      "populationTargetPercent": 108
+    },
+    "FRA": {
+      "flag": "fr",
+      "capitalPosition": [
+        2.35,
+        48.86
+      ],
+      "population": 68000000,
+      "gdp": 3060000,
+      "initialTreasury": 142500,
+      "monthlyRevenue": 57000,
+      "monthlyExpenses": 56500,
+      "regime": "semi-presidential",
+      "stability": 67,
+      "energyReserve": 63,
+      "technologyPotential": 78,
+      "militaryPotential": 65,
+      "populationTargetPercent": 103
+    },
+    "GBR": {
+      "flag": "gb",
+      "capitalPosition": [
+        -0.13,
+        51.51
+      ],
+      "population": 69000000,
+      "gdp": 3350000,
+      "initialTreasury": 158000,
+      "monthlyRevenue": 59300,
+      "monthlyExpenses": 60500,
+      "regime": "constitutional-monarchy",
+      "stability": 66,
+      "energyReserve": 58,
+      "technologyPotential": 80,
+      "militaryPotential": 63,
+      "populationTargetPercent": 104
+    },
+    "JPN": {
+      "flag": "jp",
+      "capitalPosition": [
+        139.69,
+        35.69
+      ],
+      "population": 123000000,
+      "gdp": 4250000,
+      "initialTreasury": 273000,
+      "monthlyRevenue": 74000,
+      "monthlyExpenses": 75800,
+      "regime": "constitutional-monarchy",
+      "stability": 77,
+      "energyReserve": 48,
+      "technologyPotential": 88,
+      "militaryPotential": 56,
+      "populationTargetPercent": 93
+    },
+    "KOR": {
+      "flag": "kr",
+      "capitalPosition": [
+        126.98,
+        37.57
+      ],
+      "population": 51700000,
+      "gdp": 1810000,
+      "initialTreasury": 96000,
+      "monthlyRevenue": 27800,
+      "monthlyExpenses": 26500,
+      "regime": "presidential",
+      "stability": 70,
+      "energyReserve": 51,
+      "technologyPotential": 86,
+      "militaryPotential": 59,
+      "populationTargetPercent": 95
+    },
+    "TUR": {
+      "flag": "tr",
+      "capitalPosition": [
+        32.86,
+        39.93
+      ],
+      "population": 86000000,
+      "gdp": 1140000,
+      "initialTreasury": 64000,
+      "monthlyRevenue": 16300,
+      "monthlyExpenses": 16800,
+      "regime": "presidential",
+      "stability": 61,
+      "energyReserve": 57,
+      "technologyPotential": 59,
+      "militaryPotential": 63,
+      "populationTargetPercent": 107
+    },
+    "IDN": {
+      "flag": "id",
+      "capitalPosition": [
+        106.85,
+        -6.21
+      ],
+      "population": 281000000,
+      "gdp": 1420000,
+      "initialTreasury": 78000,
+      "monthlyRevenue": 19400,
+      "monthlyExpenses": 18800,
+      "regime": "presidential",
+      "stability": 65,
+      "energyReserve": 72,
+      "technologyPotential": 49,
+      "militaryPotential": 45,
+      "populationTargetPercent": 111
+    },
+    "AUS": {
+      "flag": "au",
+      "capitalPosition": [
+        149.13,
+        -35.28
+      ],
+      "population": 27000000,
+      "gdp": 1690000,
+      "initialTreasury": 94000,
+      "monthlyRevenue": 22100,
+      "monthlyExpenses": 21700,
+      "regime": "constitutional-monarchy",
+      "stability": 76,
+      "energyReserve": 80,
+      "technologyPotential": 70,
+      "militaryPotential": 50,
+      "populationTargetPercent": 109
+    },
+    "CAN": {
+      "flag": "ca",
+      "capitalPosition": [
+        -75.7,
+        45.42
+      ],
+      "population": 40500000,
+      "gdp": 2180000,
+      "initialTreasury": 118000,
+      "monthlyRevenue": 31800,
+      "monthlyExpenses": 32500,
+      "regime": "constitutional-monarchy",
+      "stability": 73,
+      "energyReserve": 81,
+      "technologyPotential": 73,
+      "militaryPotential": 48,
+      "populationTargetPercent": 109
+    },
+    "MEX": {
+      "flag": "mx",
+      "capitalPosition": [
+        -99.13,
+        19.43
+      ],
+      "population": 130000000,
+      "gdp": 1660000,
+      "initialTreasury": 89000,
+      "monthlyRevenue": 24500,
+      "monthlyExpenses": 24900,
+      "regime": "presidential",
+      "stability": 61,
+      "energyReserve": 65,
+      "technologyPotential": 56,
+      "militaryPotential": 43,
+      "populationTargetPercent": 107
+    },
+    "ZAF": {
+      "flag": "za",
+      "capitalPosition": [
+        28.19,
+        -25.75
+      ],
+      "population": 62000000,
+      "gdp": 425000,
+      "initialTreasury": 28000,
+      "monthlyRevenue": 6300,
+      "monthlyExpenses": 6550,
+      "regime": "parliamentary",
+      "stability": 60,
+      "energyReserve": 71,
+      "technologyPotential": 51,
+      "militaryPotential": 42,
+      "populationTargetPercent": 110
+    }
+  }
+}
