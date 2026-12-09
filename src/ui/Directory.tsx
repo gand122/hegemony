@@ -1,0 +1,61 @@
+import { useState } from 'react'
+import { ArrowUpRight, MapPin, Search } from 'lucide-react'
+import { countries, countryIds, type CountryId } from '../data/countries'
+import type { World } from '../engine/model'
+import { t, money, people } from '../i18n'
+import { FlagImage } from './Dossier'
+
+export function Directory({ world, inspect }: { world: World; inspect: (id: CountryId) => void }) {
+  const [query, setQuery] = useState('')
+  const ids = countryIds.filter((id) =>
+    (id + ' ' + t.countries[id].name + ' ' + t.countries[id].capital)
+      .toLocaleLowerCase(t.locale)
+      .includes(query.trim().toLocaleLowerCase(t.locale))
+  )
+  return (
+    <section>
+      <div className="directory-tools">
+        <label className="search-box">
+          <Search size={16} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={t.search}
+            placeholder={t.search}
+          />
+        </label>
+        <span>
+          {t.countriesCount} · {countryIds.length}
+        </span>
+      </div>
+      <div className="directory-grid">
+        {ids.map((id) => (
+          <button key={id} className="directory-card" onClick={() => inspect(id)}>
+            <div className="directory-top">
+              <FlagImage id={id} />
+              <span>{id}</span>
+              <ArrowUpRight size={16} />
+            </div>
+            <h2>{t.countries[id].name}</h2>
+            <p>
+              <MapPin size={13} />
+              {t.countries[id].capital} · {t.countries[id].region}
+            </p>
+            <dl>
+              <div>
+                <dt>{t.population}</dt>
+                <dd>{people(countries[id].population)}</dd>
+              </div>
+              <div>
+                <dt>{t.treasury}</dt>
+                <dd>{money(world.treasury[id])}</dd>
+              </div>
+            </dl>
+            {world.player === id && <span className="directory-player">{t.playerCountry}</span>}
+          </button>
+        ))}
+      </div>
+      {ids.length === 0 && <p className="empty-note">{t.noMatches}</p>}
+    </section>
+  )
+}
