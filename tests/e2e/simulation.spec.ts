@@ -4,7 +4,7 @@ import type { encodeSave } from '../../src/engine/saves'
 
 // Условные игровые данные. Каждый тест использует собственную IndexedDB.
 async function openSimulation(page: Page) {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Симуляция', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Симуляция')
 }

@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 
 // Сценарий и все значения в проверках — условные игровые данные.
 async function open(page: Page) {
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByRole('heading', { name: 'Командный центр' })).toBeVisible()
 }
 const advance = (p: Page) => p.getByRole('button', { name: 'Завершить месяц' }).click()
