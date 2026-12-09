@@ -55,7 +55,7 @@ async function slotVersion(page: Page, fixture: 'read' | 'legacy' | 'future') {
 }
 
 test('миграция активного слота исполняется при штатной загрузке', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   const next = page.getByRole('button', { name: 'Завершить месяц' })
   await next.click()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
@@ -68,7 +68,7 @@ test('миграция активного слота исполняется пр
 })
 
 test('несовместимое сохранение переживает загрузку и повторное чтение', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByTestId('game-date')).toBeVisible()
   await slotVersion(page, 'future')
   await page.reload()
@@ -80,7 +80,7 @@ test('несовместимое сохранение переживает за�
 })
 
 test('ошибка записи не публикует и не сохраняет частичный ход', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(page.getByTestId('game-date')).toHaveText('01 января 2027')
   await page.evaluate(() => {
     Object.defineProperty(IDBObjectStore.prototype, 'put', {

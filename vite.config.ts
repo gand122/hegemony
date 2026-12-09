@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: './',
+  base: '/hegemony/',
   plugins: [react(), tailwindcss()],
   worker: { format: 'es' },
   server: { port: 5173, strictPort: true },
