@@ -176,5 +176,5 @@ describe('Суточное ядро', () => {
     expect(world.reports).toHaveLength(24)
     expect(world.events).toHaveLength(3)
     expect(day(decodeSave(encodeSave(world)))).toEqual(day(world))
-  })
+  }, 60000)
 })

@@ -88,9 +88,9 @@ export function Systems({ all, finances }: { all: () => void; finances: () => vo
 
 export function SystemCatalog() {
   const active: Partial<Record<SystemId, string>> = {
-    economy: t.accounting,
+    economy: t.eco.tabs.industry,
     society: t.populationUpdate,
-    resources: t.energyReserve,
+    resources: t.eco.tabs.market,
   }
   return (
     <div className="system-list">

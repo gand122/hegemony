@@ -70,7 +70,7 @@ test('скачанный JSON переносит весь снимок, неуд
   await step.click()
   await expect(date).toHaveText('02 января 2027')
   const exported = await downloadSave(page)
-  expect(exported.version).toBe(3)
+  expect(exported.version).toBe(4)
   expect(Object.keys(exported.state.countries)).toHaveLength(16)
   await step.click()
   await expect(date).toHaveText('03 января 2027')

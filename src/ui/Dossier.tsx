@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { countries, type CountryId } from '../data/countries'
 import type { World } from '../engine/model'
-import { money, people, t } from '../i18n'
+import { money, people, number, t } from '../i18n'
 
 export function FlagImage({ id }: { id: CountryId }) {
   return (
@@ -132,8 +132,21 @@ export function Profile({ id, world }: { id: CountryId; world: World }) {
           [t.energyReserve, c.resources.energyReserve + ' / 100'],
           [t.techPotential, c.technologyPotential + ' / 100'],
           [t.militaryPotential, c.militaryPotential + ' / 100'],
+          [t.eco.metrics.debt, money(c.economy.debt)],
+          [t.eco.metrics.unemployment, number(c.economy.unemployment / 100) + ' %'],
+          ...(c.economy.budget
+            ? [
+                [t.eco.metrics.growth, number(c.economy.growth / 100) + ' %'],
+                [t.eco.metrics.importShare, number(c.economy.importShare / 100) + ' %'],
+              ]
+            : []),
           [t.baseRevenue, money(countries[id].monthlyRevenue) + ' ' + t.perMonth],
-          [t.plannedExpenses, money(countries[id].monthlyExpenses) + ' ' + t.perMonth],
+          [
+            t.plannedExpenses,
+            money(Math.round((countries[id].monthlyExpenses * c.economy.policy.spending) / 100)) +
+              ' ' +
+              t.perMonth,
+          ],
         ].map(([label, value]) => (
           <div key={label}>
             <dt>{label}</dt>
