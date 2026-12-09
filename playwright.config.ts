@@ -18,7 +18,7 @@ export default defineConfig({
       args: ['--enable-unsafe-swiftshader'],
     },
   },
-  webServer: publishedURL ? undefined : {
+  webServer: publishedURL ? [] : {
     command: 'npm run preview -- --port 4173 --strictPort',
     url: localURL,
     reuseExistingServer: false,
