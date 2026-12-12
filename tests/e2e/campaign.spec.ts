@@ -31,6 +31,7 @@ test('локальный запуск, расчёт в Worker, журнал и �
   await expect(page.getByText('Завершён месяц · Январь 2027')).toBeVisible()
   await page.getByRole('button', { name: 'Обзор', exact: true }).click()
   await page.getByRole('button', { name: /Экономика Бюджет/ }).click()
+  await page.getByRole('button', { name: 'Подробное управление' }).click()
   await page.getByRole('button', { name: 'Бюджет', exact: true }).click()
   await page.getByRole('button', { name: 'Движение казны' }).click()
   await expect(page.getByRole('dialog')).toContainText('24,21 млрд $')

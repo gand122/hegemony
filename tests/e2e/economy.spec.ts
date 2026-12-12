@@ -7,7 +7,8 @@ async function economy(page: Page) {
     .getByRole('navigation', { name: 'HEGEMONY' })
     .getByRole('button', { name: 'Экономика' })
     .click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Экономика')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Министерство экономики')
+  await page.getByRole('button', { name: 'Подробное управление' }).click()
 }
 const tab = (p: Page, name: string) =>
   p

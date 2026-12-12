@@ -2,6 +2,25 @@ import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 import type { encodeSave } from '../../src/engine/saves'
 
+test('перенос из 0.3.0 сохраняет стройку и не включает расходы министра', async ({ page }) => {
+  await openSimulation(page)
+  await chooseFile(
+    page,
+    await readFile(new URL('../fixtures/economy-v4.json', import.meta.url), 'utf8')
+  )
+  await page.getByRole('button', { name: 'Заменить кампанию' }).click()
+  await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
+  await page.getByRole('button', { name: 'Завершить месяц' }).click()
+  await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
+  await openSimulation(page)
+  const { version, state } = await downloadSave(page)
+  expect(version).toBe(5)
+  expect(state.government.economy.mode).toBe('manual')
+  expect(state.countries.RUS.economy.projects[0]).toMatchObject({
+    target: 'infrastructure',
+    stages: 2,
+  })
+})
 // Условные игровые данные. Каждый тест использует собственную IndexedDB.
 async function openSimulation(page: Page) {
   await page.goto('./')
@@ -70,7 +89,7 @@ test('скачанный JSON переносит весь снимок, неуд
   await step.click()
   await expect(date).toHaveText('02 января 2027')
   const exported = await downloadSave(page)
-  expect(exported.version).toBe(4)
+  expect(exported.version).toBe(5)
   expect(Object.keys(exported.state.countries)).toHaveLength(16)
   await step.click()
   await expect(date).toHaveText('03 января 2027')

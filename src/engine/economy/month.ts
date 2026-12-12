@@ -1,16 +1,11 @@
 import { countries, countryIds } from '../../data/countries'
-import { byKey, goodIds, goods, consumerBasket, type Good } from '../../data/resources'
+import { goodIds, goods, consumerBasket, type Good } from '../../data/resources'
 import { HISTORY_LIMIT, type CountryState, type World } from '../model'
-import { closeBudget, planBudget } from './budget'
-import {
-  commissionFinished,
-  prepareCountry,
-  produce,
-  progressProjects,
-  type Period,
-} from './production'
+import { closeBudget } from './budget'
+import { commissionFinished, type Period } from './production'
 import { bounded, rate, references, storageLimit } from './scenario'
-import { clearTrade } from './trade'
+import { openMarkets } from './forecast'
+import { executePurchases, manageInvestment, needs, proposals } from './minister'
 
 function settleMarkets(c: CountryState, period: Period) {
   const e = c.economy,
@@ -72,14 +67,10 @@ function settleMarkets(c: CountryState, period: Period) {
 }
 
 export function settleEconomies(world: World, turn: number) {
-  const periods = byKey(countryIds, (id) => {
-    const c = world.countries[id]
-    const period = prepareCountry(c, planBudget(id, c.economy, world.seed, turn))
-    progressProjects(c, period, turn)
-    produce(c, period)
-    return period
-  })
-  clearTrade(world, periods)
+  const autoProject = world.government.economy.mode === 'full' && proposals(world, turn - 1).invest
+  const orders = needs(world)
+  const periods = openMarkets(world, turn)
+  executePurchases(world, periods, turn, orders)
   for (const id of countryIds) {
     const c = world.countries[id],
       e = c.economy,
@@ -106,4 +97,6 @@ export function settleEconomies(world: World, turn: number) {
     })
     if (world.history.length > 120) world.history.shift()
   }
+  if (autoProject) manageInvestment(world, turn)
+  world.government.economy.skip = []
 }

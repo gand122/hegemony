@@ -6,7 +6,8 @@ import { rngSchema } from './random'
 import { economicSchema, historySchema, routeSchema } from './economy/model'
 import { economicIntegrity } from './economy/validation'
 
-export const RULESET = 'economy-1' as const
+import { governmentSchema } from './government/model'
+export const RULESET = 'ministry-1' as const
 export const HISTORY_LIMIT = 24
 export const seedSchema = z.string().trim().min(1).max(96)
 export const speedSchema = z.union([z.literal(1), z.literal(2), z.literal(4)])
@@ -80,9 +81,9 @@ function consistent(
   )
 }
 export const dailyWorldSchema = oldWorld.refine(consistent)
-const current = z.strictObject({
+export const v4State = z.strictObject({
   ...dailyFields,
-  ruleset: z.literal(RULESET),
+  ruleset: z.literal('economy-1'),
   countries: z.record(countryId, countryStateSchema),
   reports: z.array(reportSchema).max(HISTORY_LIMIT),
   economicStartTurn: amount,
@@ -90,6 +91,7 @@ const current = z.strictObject({
   routes: z.array(routeSchema).max(128),
   history: z.array(historySchema).max(120),
 })
+const current = v4State.extend({ ruleset: z.literal(RULESET), government: governmentSchema })
 export type WorldState = z.infer<typeof current>
 export type World = WorldState
 export const worldSchema = current.refine(consistent).refine(economicIntegrity)

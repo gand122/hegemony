@@ -5,6 +5,7 @@ import { worldSchema, type WorldState } from './model'
 import { decodeSave } from './saves'
 import { initialWorld } from './scenario'
 import { decide } from './economy/decisions'
+import { reflect } from './government/tutorial'
 import { applyDay } from './tick'
 
 export function execute(previous: unknown, input: unknown): WorldState {
@@ -19,6 +20,11 @@ export function execute(previous: unknown, input: unknown): WorldState {
   if (!parsed.success) throw new GameError('INVALID_STATE')
   const world = parsed.data
   switch (command.type) {
+    case 'lesson':
+    case 'resolve':
+    case 'strategy':
+    case 'management':
+    case 'delegate':
     case 'setPolicy':
     case 'orderWorks':
     case 'cancelWorks':
@@ -45,6 +51,7 @@ export function execute(previous: unknown, input: unknown): WorldState {
         applyDay(world)
       } while (world.date.day !== 1)
   }
+  reflect(world, command)
   return worldSchema.parse(world)
 }
 

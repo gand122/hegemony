@@ -151,10 +151,12 @@ describe('Ввод мощностей и ограничения производ
 })
 describe('Налоги, торговля и сохранения', () => {
   it('при длительном дефиците кредит исчерпывается; профицит сверх резерва возвращается плательщикам', () => {
-    const normal = own(run(start(), 120))
+    // Контроль 0.3.0 без автоматического импорта.
+    const manual = decide(start(), { type: 'delegate', mode: 'manual', limit: 500 })
+    const normal = own(run(manual, 120))
     expect(normal.treasury).toBe(560000)
     expect(normal.budget!.refunds).toBeGreaterThan(0)
-    const stressed = own(run(policy(start(), { businessTax: 0, incomeTax: 0, spending: 150 }), 120))
+    const stressed = own(run(policy(manual, { businessTax: 0, incomeTax: 0, spending: 150 }), 120))
     expect(stressed.debt).toBe(Math.floor(countries.RUS.gdp * 0.6))
     expect(stressed.budget!.borrowed).toBe(0)
     expect(stressed.treasury).toBe(0)
@@ -241,7 +243,7 @@ describe('Налоги, торговля и сохранения', () => {
     }
     expect(next(m)).toEqual(next(restore(m)))
     expect(next(m).history.map((p) => p.turn)).toEqual([2])
-    expect(encodeSave(m).version).toBe(4)
+    expect(encodeSave(m).version).toBe(5)
   })
   it('отклоняет повреждённые балансы, валютные проводки и историю', () => {
     const w = next(start())
@@ -270,7 +272,7 @@ describe('Налоги, торговля и сохранения', () => {
 })
 
 it('десять лет всех 16 экономик сохраняют сырьё, пределы роста, труд и непрерывность бюджета', () => {
-  let w = start()
+  let w = decide(start(), { type: 'delegate', mode: 'manual', limit: 500 })
   const check = (ok: boolean, where: string) => {
     if (!ok) throw new Error(where)
   }
