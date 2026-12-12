@@ -2,35 +2,14 @@ import type { CountryId } from '../../data/countries'
 import type { Good } from '../../data/resources'
 import type { GameCommand } from '../commands'
 import type { World } from '../model'
-import { monthIndex } from '../calendar'
 import { GameError } from '../errors'
-import type { Target, Ownership, Work } from './model'
-import { plantLimit } from './scenario'
 import { routeKey, tradable } from './trade'
-
-export function projectBlock(world: World, target: Target, owner: Ownership, kind: Work) {
-  const e = world.countries[world.player].economy
-  const queue = e.projects.filter((p) => p.target === target)
-  if (e.projects.length >= 6) return 'queue'
-  if (target === 'infrastructure') {
-    if (owner !== 'public' || kind !== 'build') return 'ownership'
-    if (e.infrastructure + queue.length * 5 >= 100) return 'capacity'
-  } else {
-    const total = e.plants[target].public + e.plants[target].private
-    if (kind === 'modernize' && owner !== 'public') return 'ownership'
-    if (
-      kind === 'modernize' &&
-      e.plants[target].modernized + queue.filter((p) => p.kind === kind).length >= total
-    )
-      return 'capacity'
-    if (
-      kind === 'build' &&
-      total + queue.filter((p) => p.kind === kind).length >= plantLimit(world.player, target)
-    )
-      return 'capacity'
-  }
-  return null
-}
+import { commission } from './works'
+export { projectBlock } from './works'
+import { lesson } from '../government/tutorial'
+import { scienceDecision } from '../science/commands'
+import { restricted } from '../science/rules'
+import { govern } from './minister'
 const matching = (world: World, partner: CountryId, good: Good) =>
   world.routes.findIndex(
     (r) => routeKey(r.seller, r.buyer, r.good) === routeKey(world.player, partner, good)
@@ -47,22 +26,14 @@ export function decide(world: World, cmd: Decision) {
   if (cmd.serial !== world.decisionSerial) throw new GameError('STALE_TURN')
   const e = world.countries[world.player].economy
   switch (cmd.type) {
+    case 'science':
+      scienceDecision(world, cmd.action)
+      break
     case 'setPolicy':
       e.policy = cmd.policy
       break
     case 'orderWorks':
-      if (projectBlock(world, cmd.target, cmd.owner, cmd.kind))
-        throw new GameError('INVALID_COMMAND')
-      e.projects.push({
-        id: cmd.serial,
-        firstTurn: monthIndex(world.date) + (world.date.day === 1 ? 1 : 2),
-        target: cmd.target,
-        owner: cmd.owner,
-        kind: cmd.kind,
-        missing: null,
-        stages: 0,
-        status: 'queued',
-      })
+      commission(world, cmd)
       break
     case 'cancelWorks': {
       const index = e.projects.findIndex((p) => p.id === cmd.project)
@@ -73,6 +44,15 @@ export function decide(world: World, cmd: Decision) {
     case 'signTrade': {
       if (tradeBlock(world, cmd.partner, cmd.good)) throw new GameError('INVALID_COMMAND')
       const importing = cmd.direction === 'import'
+      if (
+        restricted(
+          world,
+          importing ? cmd.partner : world.player,
+          importing ? world.player : cmd.partner,
+          cmd.good
+        )
+      )
+        throw new GameError('INVALID_COMMAND')
       world.routes.push({
         seller: importing ? cmd.partner : world.player,
         buyer: importing ? world.player : cmd.partner,
@@ -90,6 +70,11 @@ export function decide(world: World, cmd: Decision) {
       world.routes.splice(index, 1)
       break
     }
+    case 'lesson':
+      lesson(world, cmd.action)
+      break
+    default:
+      govern(world, cmd)
   }
   world.decisionSerial++
 }

@@ -9,7 +9,16 @@ import {
 } from './economy/model'
 import { seedSchema, speedSchema } from './model'
 
+import {
+  strategySchema,
+  levelSchema,
+  modeSchema,
+  taskSchema,
+  limitSchema,
+} from './government/model'
+import { scienceAction } from './science/model'
 export const commandSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('science'), serial: amount, action: scienceAction }),
   z.strictObject({ type: z.literal('start'), player: countryId, seed: seedSchema }),
   z.strictObject({ type: z.literal('stepDay'), expectedDay: amount }),
   z.strictObject({ type: z.literal('tick'), expectedDay: amount }),
@@ -38,6 +47,26 @@ export const commandSchema = z.discriminatedUnion('type', [
     serial: amount,
     partner: countryId,
     good: goodSchema,
+  }),
+  z.strictObject({ type: z.literal('strategy'), serial: amount, strategy: strategySchema }),
+  z.strictObject({ type: z.literal('management'), serial: amount, level: levelSchema }),
+  z.strictObject({
+    type: z.literal('delegate'),
+    serial: amount,
+    mode: modeSchema,
+    limit: limitSchema,
+  }),
+  z.strictObject({
+    type: z.literal('resolve'),
+    serial: amount,
+    task: taskSchema,
+    approve: z.boolean(),
+    turn: amount,
+  }),
+  z.strictObject({
+    type: z.literal('lesson'),
+    serial: amount,
+    action: z.enum(['begin', 'skip', 'indicators', 'observe', 'review', 'save']),
   }),
   z.strictObject({ type: z.literal('restore'), save: z.unknown() }),
 ])

@@ -5,6 +5,8 @@ import { GameError } from './errors'
 import {
   HISTORY_LIMIT,
   RULESET,
+  v4State,
+  v5State,
   ledgerMatches,
   legacyReportSchema,
   dailyWorldSchema,
@@ -16,7 +18,9 @@ import { initialEconomy } from './economy/scenario'
 import { countryIds } from '../data/countries'
 import { initialWorld } from './scenario'
 
-export const SAVE_VERSION = 4 as const
+import { newGovernment } from './government/model'
+import { newScience } from './science/model'
+export const SAVE_VERSION = 6 as const
 const current = z.strictObject({ version: z.literal(SAVE_VERSION), state: worldSchema })
 const legacyId = z.enum(originalCountryIds)
 const legacyFields = {
@@ -54,7 +58,15 @@ export function decodeSave(raw: unknown): WorldState {
   if (!meta.success) throw new GameError('INVALID_SAVE')
   if (
     meta.data.state.ruleset !==
-    (version === SAVE_VERSION ? RULESET : version === 3 ? 'daily-1' : 'foundation-1')
+    (version === SAVE_VERSION
+      ? RULESET
+      : version === 5
+        ? 'ministry-1'
+        : version === 4
+          ? 'economy-1'
+          : version === 3
+            ? 'daily-1'
+            : 'foundation-1')
   )
     throw new GameError('UNKNOWN_RULESET')
 
@@ -96,6 +108,25 @@ export function decodeSave(raw: unknown): WorldState {
         events: s.events,
         reports: s.reports,
       },
+    }
+  }
+  if (version === 4) {
+    const old = z.strictObject({ version: z.literal(4), state: v4State }).safeParse(raw)
+    if (!old.success) throw new GameError('INVALID_SAVE')
+    const government = newGovernment()
+    // Существующие ручные партии не должны начинать тратить валюту без решения игрока.
+    government.economy.mode = 'manual'
+    candidate = {
+      version: 5,
+      state: { ...old.data.state, ruleset: 'ministry-1', government },
+    }
+  }
+  if (version === 4 || version === 5) {
+    const old = z.strictObject({ version: z.literal(5), state: v5State }).safeParse(candidate)
+    if (!old.success) throw new GameError('INVALID_SAVE')
+    candidate = {
+      version: SAVE_VERSION,
+      state: { ...old.data.state, ruleset: RULESET, science: newScience() },
     }
   }
   const decoded = current.safeParse(candidate)

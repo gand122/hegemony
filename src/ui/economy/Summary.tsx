@@ -1,3 +1,4 @@
+import { signals } from '../../engine/government/advisor'
 import { useState } from 'react'
 import { Activity, ChartNoAxesCombined, Users } from 'lucide-react'
 import {
@@ -27,6 +28,7 @@ export function Summary({ world }: { world: World }) {
   const c = world.countries[world.player],
     e = c.economy,
     l = t.eco
+  const indicators = signals(world)
   const yearAgo = world.history.at(-13)
   const yearlyGrowth = yearAgo?.gdp
     ? number(100 * (e.gdp / yearAgo.gdp - 1)) + ' % ' + l.yearOverYear
@@ -163,6 +165,17 @@ export function Summary({ world }: { world: World }) {
           />
         </Panel>
       </div>
+      <Panel title={t.ministry.signals}>
+        <Ledger
+          rows={[
+            [t.ministry.indicators.living, indicators.living + ' / 100'],
+            [l.metrics.importShare, percent(indicators.importShare)],
+            [l.goods.chips, number(indicators.chipOutput) + ' ' + l.lots],
+            [l.goods.defence, number(indicators.defenceOutput) + ' ' + l.lots],
+          ]}
+        />
+        <p className="form-hint">{t.ministry.signalNote}</p>
+      </Panel>
       <Panel title={l.reasons} icon={<Activity />}>
         {point ? (
           <>

@@ -1,10 +1,15 @@
 import type { FailureCode } from '../engine/errors'
 import type { CountryId } from '../data/countries'
 
+import { scienceRu } from './science-ru'
+import { ministryRu } from './ministry-ru'
 import { economyRu } from './economy-ru'
 
 export const ru = {
   eco: economyRu,
+  science: 'Наука',
+  research: scienceRu,
+  ministry: ministryRu,
   economy: 'Экономика',
   locale: 'ru-RU',
   overview: 'Обзор',
@@ -281,8 +286,7 @@ export const ru = {
     economy: {
       name: 'Экономика',
       short: 'Бюджет и промышленность',
-      detail:
-        'Налоги, бюджет и долг, строительство, мощности, товарные рынки и двусторонняя торговля.',
+      detail: 'Министр экономики, стратегии, бюджет, отрасли, ресурсы и двусторонняя торговля.',
     },
     diplomacy: {
       name: 'Дипломатия',

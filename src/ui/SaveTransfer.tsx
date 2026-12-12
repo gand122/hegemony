@@ -7,7 +7,7 @@ import type { WorldState } from '../engine/model'
 import { encodeSave } from '../engine/saves'
 import { formatGameDate, t } from '../i18n'
 
-function downloadWorld(world: WorldState) {
+export function downloadWorld(world: WorldState) {
   const data = new Blob([JSON.stringify(encodeSave(world), null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(data)
   const link = document.createElement('a')

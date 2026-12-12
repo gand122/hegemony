@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Factory, HardHat, Layers3 } from 'lucide-react'
 import { pairs, sectors, type Recipe } from '../../data/industries'
 import { dateLabel, money, number, t } from '../../i18n'
+import { bonus } from '../../engine/science/rules'
 import { projectBlock } from '../../engine/economy/decisions'
 import { duration, requirements, references, ratedCycles } from '../../engine/economy/scenario'
 import type { Ownership, Target, Work } from '../../engine/economy/model'
@@ -11,8 +12,13 @@ const materials = (items: Recipe['inputs']) =>
   pairs(items)
     .map(([g, q]) => t.eco.goods[g] + ' × ' + q)
     .join(' · ')
-export function IndustryPanel({ world, disabled, decide }: EconomicProps) {
-  const [target, setTarget] = useState<Target>('metallurgy')
+export function IndustryPanel({
+  world,
+  disabled,
+  decide,
+  initial,
+}: EconomicProps & { initial: Target | undefined }) {
+  const [target, setTarget] = useState<Target>(initial ?? 'metallurgy')
   const [kind, setKind] = useState<Work>('build')
   const [owner, setOwner] = useState<Ownership>('public')
   const e = world.countries[world.player].economy,
@@ -178,7 +184,10 @@ export function IndustryPanel({ world, disabled, decide }: EconomicProps) {
               rows={[
                 [
                   l.installed,
-                  number(ratedCycles(plant) * references[world.player].lines[target].length),
+                  number(
+                    (ratedCycles(plant) + bonus(world.science[world.player], 'capacity', target)) *
+                      references[world.player].lines[target].length
+                  ),
                 ],
                 [l.cycles, e.budget ? plant.batches + ' / ' + plant.capacity : '—'],
                 [l.workers, number(plant.workers)],

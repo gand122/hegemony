@@ -1343,6 +1343,14 @@ h1 {
     min-height: 77px;
   }
 }
+@media(max-width:1180px){
+.top-inner .main-nav button{padding-inline:9px}
+.top-inner .local-indicator{display:none}
+}
+@media(min-width:691px) and (max-width:980px){
+.top-inner .main-nav{min-width:0;overflow-x:auto}
+.top-inner .main-nav button{flex-shrink:0}
+}
 @media (max-width: 1100px) {
   .top-inner,
   .shell {

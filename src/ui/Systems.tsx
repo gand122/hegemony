@@ -28,7 +28,15 @@ export const systemIcons = {
 export type SystemId = keyof typeof systemIcons
 const firstSystems = ['economy', 'diplomacy', 'politics', 'science'] as const
 
-export function Systems({ all, finances }: { all: () => void; finances: () => void }) {
+export function Systems({
+  all,
+  finances,
+  science,
+}: {
+  all: () => void
+  finances: () => void
+  science: () => void
+}) {
   return (
     <section className="systems-section">
       <div className="section-title">
@@ -53,7 +61,7 @@ export function Systems({ all, finances }: { all: () => void; finances: () => vo
                 <strong>{t.systems[id].name}</strong>
                 <small>{t.systems[id].short}</small>
               </span>
-              {id === 'economy' ? (
+              {id === 'economy' || id === 'science' ? (
                 <ArrowUpRight className="module-end" size={15} />
               ) : (
                 <LockKeyhole className="module-end" size={13} aria-label={t.unavailable}>
@@ -62,8 +70,12 @@ export function Systems({ all, finances }: { all: () => void; finances: () => vo
               )}
             </>
           )
-          return id === 'economy' ? (
-            <button className="module-card available" key={id} onClick={finances}>
+          return id === 'economy' || id === 'science' ? (
+            <button
+              className="module-card available"
+              key={id}
+              onClick={id === 'science' ? science : finances}
+            >
               {content}
             </button>
           ) : (
@@ -89,6 +101,7 @@ export function Systems({ all, finances }: { all: () => void; finances: () => vo
 export function SystemCatalog() {
   const active: Partial<Record<SystemId, string>> = {
     economy: t.eco.tabs.industry,
+    science: t.science,
     society: t.populationUpdate,
     resources: t.eco.tabs.market,
   }
