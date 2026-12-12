@@ -9,6 +9,8 @@ import {
   Flag,
   Focus,
 } from 'lucide-react'
+import { CommandBrief, Tutorial, type Section, type Visit } from './economy/Briefing'
+import type { Good } from '../data/resources'
 import { connectClock } from '../app/clock'
 import { Simulation } from './Simulation'
 import { useSession } from '../app/store'
@@ -30,6 +32,13 @@ type Modal = 'settings' | 'profile' | 'systems' | 'finance' | 'atlas' | null
 export function App() {
   const { world, open, busy, error, dispatch } = useSession()
   const [page, setPage] = useState<Page>('overview')
+  const [section, setSection] = useState<Section>('home')
+  const [good, setGood] = useState<Good>()
+  const visit: Visit = (next, resource) => {
+    navigate('economy')
+    setSection(next)
+    setGood(resource)
+  }
   const [selection, select] = useState<CountryId | null>(null)
   const [focus, setFocus] = useState<CountryId | null>(null)
   const [modal, setModal] = useState<Modal>(null)
@@ -39,6 +48,10 @@ export function App() {
   useEffect(connectClock, [])
   const selected = selection ?? world?.player ?? 'RUS'
   function navigate(next: Page) {
+    if (next === 'economy') {
+      setSection('home')
+      setGood(undefined)
+    }
     setPage(next)
     setFocus(null)
     setModal(null)
@@ -46,7 +59,7 @@ export function App() {
   }
   const title = {
     overview: t.commandCenter,
-    economy: t.economy,
+    economy: t.ministry.title,
     directory: t.countryDirectory,
     journal: t.eventLog,
     simulation: t.simulation,
@@ -123,6 +136,13 @@ export function App() {
               </div>
             </div>
             {world.date.year > HORIZON_YEAR && <p className="section-note">{t.afterHorizon}</p>}
+            {page === 'overview' && <CommandBrief world={world} visit={visit} />}
+            <Tutorial
+              world={world}
+              visit={visit}
+              section={page === 'economy' ? section : null}
+              overview={page === 'overview'}
+            />
             {page === 'overview' ? (
               <div className="overview">
                 <Atlas
@@ -137,7 +157,13 @@ export function App() {
               </div>
             ) : page === 'economy' ? (
               <Suspense fallback={<p className="opening">{t.loading}</p>}>
-                <EconomyPage world={world} ledger={() => setModal('finance')} />
+                <EconomyPage
+                  world={world}
+                  tab={section}
+                  visit={visit}
+                  good={good}
+                  ledger={() => setModal('finance')}
+                />
               </Suspense>
             ) : page === 'directory' ? (
               <Directory
@@ -162,7 +188,7 @@ export function App() {
               <span>
                 <span className="footer-brand">HEGEMONY</span>
                 <em />
-                v0.3.0
+                v0.3.1
               </span>
               {page !== 'overview' && (
                 <span>

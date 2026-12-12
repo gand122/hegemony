@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Landmark, ReceiptText } from 'lucide-react'
 import { countries } from '../../data/countries'
 import { money, t } from '../../i18n'
+import { planBudget } from '../../engine/economy/budget'
+import { monthIndex } from '../../engine/calendar'
 import { outlay, policySchema, revenue, type Policy } from '../../engine/economy/model'
 import { Ledger, Panel, PeriodNote, type EconomicProps } from './shared'
 
@@ -16,7 +18,11 @@ export function BudgetPanel({
     b = e.budget,
     l = t.eco
   const [draft, setDraft] = useState<Policy>({ ...e.policy })
+  const teaching = world.government.tutorial.step === 'budget'
   const valid = policySchema.safeParse(draft).success
+  const estimate = valid
+    ? planBudget(world.player, { ...e, policy: draft }, world.seed, monthIndex(world.date) + 1)
+    : null
   const fields: [keyof Policy, number, number][] = [
     ['incomeTax', 0, 50],
     ['businessTax', 0, 50],
@@ -33,6 +39,16 @@ export function BudgetPanel({
             if (valid) void decide({ type: 'setPolicy', policy: draft })
           }}
         >
+          {teaching && (
+            <button
+              type="button"
+              className="secondary mb-4"
+              disabled={!valid || draft.industryShare + draft.infrastructureShare >= 100}
+              onClick={() => setDraft({ ...draft, industryShare: draft.industryShare + 1 })}
+            >
+              {t.ministry.preset}
+            </button>
+          )}
           <div className="econ-fields">
             {fields.map(([key, min, max]) => (
               <label key={key}>
@@ -62,6 +78,20 @@ export function BudgetPanel({
                   [l.planLimit, money(Math.round((base.monthlyExpenses * draft.spending) / 100))],
                 ]}
               />
+              {estimate && (
+                <details className="econ-details" open={teaching}>
+                  <summary>{t.ministry.preview}</summary>
+                  <Ledger
+                    rows={[
+                      [l.income, money(revenue(estimate.b))],
+                      [l.services, money(estimate.b.services)],
+                      [l.tabs.industry, money(estimate.industry)],
+                      [l.infrastructure, money(estimate.infrastructure)],
+                    ]}
+                  />
+                  <p className="form-hint">{t.ministry.estimateNote}</p>
+                </details>
+              )}
             </>
           ) : (
             draft.industryShare + draft.infrastructureShare > 100 && (
@@ -73,9 +103,13 @@ export function BudgetPanel({
           <p className="form-hint">{l.applyHint}</p>
           <button
             className="primary"
-            disabled={disabled || !valid || fields.every(([key]) => draft[key] === e.policy[key])}
+            disabled={
+              disabled ||
+              !valid ||
+              (!teaching && fields.every(([key]) => draft[key] === e.policy[key]))
+            }
           >
-            {l.apply}
+            {teaching ? t.ministry.keep : l.apply}
           </button>
         </form>
       </Panel>

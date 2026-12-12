@@ -1,17 +1,33 @@
 import './economy.css'
 import { useState } from 'react'
-import { Activity, Factory, Handshake, Layers3, Landmark } from 'lucide-react'
+import {
+  Activity,
+  Factory,
+  Handshake,
+  Layers3,
+  Landmark,
+  Compass,
+  UserRoundCog,
+  SlidersHorizontal,
+  LayoutDashboard,
+  ChevronDown,
+} from 'lucide-react'
 import { useSession } from '../../app/store'
 import { dateLabel, t } from '../../i18n'
 import type { World } from '../../engine/model'
+import type { Good } from '../../data/resources'
 import { FlagImage } from '../Dossier'
 import { Summary } from './Summary'
 import { BudgetPanel } from './BudgetPanel'
 import { IndustryPanel } from './IndustryPanel'
 import { Markets } from './Markets'
 import { TradePanel } from './TradePanel'
-import type { EconomicProps } from './shared'
+import { type EconomicProps } from './shared'
+import { MinistryHome, type Section, type Visit } from './Briefing'
+import { Strategy, Cabinet } from './Cabinet'
+import { Wiki } from './Wiki'
 
+const primary = { home: LayoutDashboard, strategy: Compass, minister: UserRoundCog }
 const tabs = {
   summary: Activity,
   budget: Landmark,
@@ -19,20 +35,70 @@ const tabs = {
   market: Layers3,
   trade: Handshake,
 }
-export default function EconomyPage({ world, ledger }: { world: World; ledger: () => void }) {
-  const [tab, setTab] = useState<keyof typeof tabs>('summary')
+const icons = { ...primary, ...tabs }
+const labels = { ...t.ministry, ...t.eco.tabs }
+const topics = {
+  summary: 'growth',
+  budget: 'budget',
+  industry: 'industry',
+  market: 'market',
+  trade: 'trade',
+} as const
+export default function EconomyPage({
+  world,
+  ledger,
+  tab,
+  good,
+  visit,
+}: {
+  world: World
+  ledger: () => void
+  tab: Section
+  good: Good | undefined
+  visit: Visit
+}) {
+  const [expanded, expand] = useState(world.government.level === 'expert')
   const [feedback, setFeedback] = useState('')
   const { busy, error, dispatch } = useSession()
-  const last = world.history.at(-1)
+  const last = world.history.at(-1),
+    l = t.ministry
   const props: EconomicProps = {
     world,
     disabled: busy || !!error || !world.paused,
     decide: async (cmd) => {
       const ok = await dispatch({ ...cmd, serial: world.decisionSerial })
       setFeedback(ok ? t.eco.saved : '')
+      if (ok && cmd.type === 'management') expand(cmd.level === 'expert')
+      if (ok && cmd.type === 'setPolicy' && world.government.tutorial.step === 'budget')
+        visit('minister')
+      if (
+        ok &&
+        cmd.type === 'delegate' &&
+        cmd.mode !== 'manual' &&
+        world.government.tutorial.step === 'delegate'
+      )
+        visit('home')
       return ok
     },
   }
+  function button(id: Section) {
+    const Icon = icons[id]
+    return (
+      <button
+        key={id}
+        type="button"
+        aria-current={tab === id ? 'page' : undefined}
+        onClick={() => {
+          visit(id)
+          setFeedback('')
+        }}
+      >
+        <Icon size={16} />
+        {labels[id]}
+      </button>
+    )
+  }
+  const show = expanded || tab in tabs
   return (
     <div className="economy-page">
       <div className="econ-context">
@@ -47,24 +113,26 @@ export default function EconomyPage({ world, ledger }: { world: World; ledger: (
         </span>
         <small>{t.eco.sources}</small>
       </div>
-      <nav className="econ-tabs" aria-label={t.economy}>
-        {(Object.keys(tabs) as (keyof typeof tabs)[]).map((id) => {
-          const Icon = tabs[id]
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-current={tab === id ? 'page' : undefined}
-              onClick={() => {
-                setTab(id)
-                setFeedback('')
-              }}
-            >
-              <Icon size={16} />
-              {t.eco.tabs[id]}
-            </button>
-          )
-        })}
+      <nav className="econ-tabs ministry-tabs" aria-label={t.economy}>
+        {(Object.keys(primary) as Section[]).map(button)}
+        <button
+          aria-expanded={show}
+          onClick={() => {
+            if (show && tab in tabs) visit('home')
+            expand(!show)
+          }}
+        >
+          <SlidersHorizontal size={16} />
+          {l.details}
+          <ChevronDown size={14} />
+        </button>
+        <Wiki />
+        {show && (
+          <div className="subtabs">
+            {(Object.keys(tabs) as Section[]).map(button)}
+            {tab in topics && <Wiki topic={topics[tab as keyof typeof topics]} />}
+          </div>
+        )}
       </nav>
       {!world.paused && <p className="econ-notice">{t.eco.pause}</p>}
       {feedback && (
@@ -72,11 +140,14 @@ export default function EconomyPage({ world, ledger }: { world: World; ledger: (
           {feedback}
         </p>
       )}
+      {tab === 'home' && <MinistryHome world={world} visit={visit} />}
+      {tab === 'strategy' && <Strategy {...props} visit={visit} />}
+      {tab === 'minister' && <Cabinet {...props} />}
       {tab === 'summary' && <Summary world={world} />}
       {tab === 'budget' && <BudgetPanel {...props} ledger={ledger} />}
       {tab === 'industry' && <IndustryPanel {...props} />}
-      {tab === 'market' && <Markets world={world} />}
-      {tab === 'trade' && <TradePanel {...props} />}
+      {tab === 'market' && <Markets world={world} initial={good} />}
+      {tab === 'trade' && <TradePanel {...props} initial={good} />}
     </div>
   )
 }
