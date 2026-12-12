@@ -57,7 +57,7 @@ test('атлас, выбор страны и справочник систем',
   )
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Все системы' }).click()
-  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(6)
+  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(5)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Государства', exact: true }).click()
   await page.getByRole('textbox', { name: 'Найти государство' }).fill('Берлин')

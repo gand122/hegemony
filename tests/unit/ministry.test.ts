@@ -27,9 +27,10 @@ function shortage() {
 describe('Мандат и материальный баланс', () => {
   it('продолжает подлинный v4 в ручном режиме и сохраняет старые проводки', () => {
     const w = decodeSave(legacy)
-    const { government, ruleset, ...rest } = w
+    const { government, ruleset, science, ...rest } = w
     expect({ ...rest, ruleset: legacy.state.ruleset }).toEqual(legacy.state)
-    expect(ruleset).toBe('ministry-1')
+    expect(ruleset).toBe('science-1')
+    expect(science.RUS.queue).toEqual([])
     expect(government.economy.mode).toBe('manual')
     expect(own(next(w)).projects[0]?.stages).toBe(2)
     expect(decodeSave(encodeSave(w))).toEqual(w)
@@ -41,7 +42,7 @@ describe('Мандат и материальный баланс', () => {
       expect(w.countries[id].economy.treasury).toBe(countries[id].initialTreasury)
     }
     w.government.tutorial.start = 1000000
-    expect(() => decodeSave({ version: 5, state: w })).toThrow('INVALID_SAVE')
+    expect(() => decodeSave({ version: 6, state: w })).toThrow('INVALID_SAVE')
   })
   it('покупает только при дефиците и списывает за фактический ввоз в пределах поручения', () => {
     const w = act(shortage(), { type: 'delegate', mode: 'partial', limit: 120 })

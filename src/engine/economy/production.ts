@@ -1,6 +1,8 @@
 import { countries } from '../../data/countries'
 import { industry, pairs, sectors } from '../../data/industries'
 import { byKey, goodIds, goods } from '../../data/resources'
+import { bonus } from '../science/rules'
+import type { ScienceState } from '../science/model'
 import type { CountryState } from '../model'
 import type { BudgetPlan } from './budget'
 import {
@@ -107,7 +109,7 @@ export function progressProjects(c: CountryState, period: Period, turn: number) 
   }
 }
 
-export function produce(c: CountryState, period: Period) {
+export function produce(c: CountryState, period: Period, science: ScienceState) {
   const id = c.id,
     e = c.economy,
     r = references[id]
@@ -117,7 +119,8 @@ export function produce(c: CountryState, period: Period) {
     const privateActivity = bounded(1 + (20 - e.policy.businessTax) * 0.009, 0.65, 1.15)
     const reserve = s === 'energy' && c.resources.energyReserve < 25 ? 0.9 : 1
     const sites = plant.public + plant.private
-    const physical = ratedCycles(plant)
+    const physical = ratedCycles(plant) + bonus(science, 'capacity', s)
+    const labourSaving = bonus(science, 'labour', s)
     const available = Math.min(
       physical,
       Math.floor(
@@ -144,7 +147,11 @@ export function produce(c: CountryState, period: Period) {
       const planned = Math.min(available, wanted)
       const crew = Math.max(
         1,
-        Math.ceil((r.workerUnit * spec.labour) / (1 + (0.2 * plant.modernized) / sites))
+        Math.ceil(
+          (r.workerUnit * spec.labour * (100 - labourSaving)) /
+            100 /
+            (1 + (0.2 * plant.modernized) / sites)
+        )
       )
       let batches = Math.min(planned, Math.floor((e.workforce - e.employed) / crew))
       let limit: Plant['constraint'] =

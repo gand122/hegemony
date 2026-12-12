@@ -8,6 +8,7 @@ import {
   UserRoundCog,
 } from 'lucide-react'
 import type { World } from '../../engine/model'
+import type { Target } from '../../engine/economy/model'
 import type { Good } from '../../data/resources'
 import { monthIndex } from '../../engine/calendar'
 import { advice, signals, type ReportItem } from '../../engine/government/advisor'
@@ -20,7 +21,7 @@ import './ministry.css'
 
 const l = t.ministry
 export type Section = 'home' | 'minister' | 'strategy' | keyof typeof t.eco.tabs
-export type Visit = (tab: Section, good?: Good) => void
+export type Visit = (tab: Section, good?: Good, target?: Target) => void
 interface Props {
   world: World
   visit: Visit

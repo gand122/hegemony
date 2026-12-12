@@ -72,7 +72,21 @@ export function Markets({ world, initial }: { world: World; initial: Good | unde
               [l.produced, number(m.produced)],
               [l.imports, number(m.imports)],
               [l.industrialUse, number(m.industrial)],
-              [l.buildingUse, number(m.building)],
+              [
+                l.buildingUse,
+                number(
+                  m.building -
+                    (chosen === 'equipment' ? world.science[world.player].last.equipment : 0)
+                ),
+              ],
+              ...(chosen === 'equipment'
+                ? [
+                    [l.scienceUse, number(world.science[world.player].last.equipment)] as [
+                      string,
+                      string,
+                    ],
+                  ]
+                : []),
               [l.shippingUse, number(m.shipping)],
               [l.consumed, number(m.consumed)],
               [l.exports, number(m.exports)],

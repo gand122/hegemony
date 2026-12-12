@@ -1,11 +1,14 @@
 import type { FailureCode } from '../engine/errors'
 import type { CountryId } from '../data/countries'
 
+import { scienceRu } from './science-ru'
 import { ministryRu } from './ministry-ru'
 import { economyRu } from './economy-ru'
 
 export const ru = {
   eco: economyRu,
+  science: 'Наука',
+  research: scienceRu,
   ministry: ministryRu,
   economy: 'Экономика',
   locale: 'ru-RU',

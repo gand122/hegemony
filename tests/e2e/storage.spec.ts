@@ -62,7 +62,7 @@ test('миграция активного слота исполняется пр
   await slotVersion(page, 'legacy')
   await page.reload()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
-  expect(await slotVersion(page, 'read')).toBe(5)
+  expect(await slotVersion(page, 'read')).toBe(6)
   await next.click()
   await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
 })

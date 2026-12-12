@@ -91,7 +91,7 @@ export const routeSchema = z
     quantity: z.int().min(1).max(200),
     shipped: amount,
     price: amount,
-    constraint: z.enum(['new', 'none', 'stock', 'storage', 'logistics', 'funds']),
+    constraint: z.enum(['new', 'none', 'stock', 'storage', 'logistics', 'funds', 'restricted']),
   })
   .refine((r) => r.seller !== r.buyer && r.shipped <= r.quantity)
 export type Route = z.infer<typeof routeSchema>
@@ -100,6 +100,7 @@ export const budgetSchema = z.strictObject({
   profits: amount,
   dividends: amount,
   services: amount,
+  research: amount.optional(),
   interest: amount,
   industryUpkeep: amount,
   infrastructureUpkeep: amount,
@@ -119,6 +120,7 @@ export function revenue(b: Budget) {
 export function outlay(b: Budget) {
   return (
     b.services +
+    (b.research ?? 0) +
     b.interest +
     b.industryUpkeep +
     b.infrastructureUpkeep +

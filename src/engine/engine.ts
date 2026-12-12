@@ -20,6 +20,7 @@ export function execute(previous: unknown, input: unknown): WorldState {
   if (!parsed.success) throw new GameError('INVALID_STATE')
   const world = parsed.data
   switch (command.type) {
+    case 'science':
     case 'lesson':
     case 'resolve':
     case 'strategy':

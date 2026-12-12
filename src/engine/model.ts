@@ -7,7 +7,9 @@ import { economicSchema, historySchema, routeSchema } from './economy/model'
 import { economicIntegrity } from './economy/validation'
 
 import { governmentSchema } from './government/model'
-export const RULESET = 'ministry-1' as const
+import { scienceSchema } from './science/model'
+import { scienceIntegrity } from './science/rules'
+export const RULESET = 'science-1' as const
 export const HISTORY_LIMIT = 24
 export const seedSchema = z.string().trim().min(1).max(96)
 export const speedSchema = z.union([z.literal(1), z.literal(2), z.literal(4)])
@@ -91,7 +93,14 @@ export const v4State = z.strictObject({
   routes: z.array(routeSchema).max(128),
   history: z.array(historySchema).max(120),
 })
-const current = v4State.extend({ ruleset: z.literal(RULESET), government: governmentSchema })
+export const v5State = v4State.extend({
+  ruleset: z.literal('ministry-1'),
+  government: governmentSchema,
+})
+const current = v5State.extend({ ruleset: z.literal(RULESET), science: scienceSchema })
 export type WorldState = z.infer<typeof current>
 export type World = WorldState
-export const worldSchema = current.refine(consistent).refine(economicIntegrity)
+export const worldSchema = current
+  .refine(consistent)
+  .refine(economicIntegrity)
+  .refine(scienceIntegrity)

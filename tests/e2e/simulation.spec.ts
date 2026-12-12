@@ -14,7 +14,7 @@ test('перенос из 0.3.0 сохраняет стройку и не вкл
   await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
   await openSimulation(page)
   const { version, state } = await downloadSave(page)
-  expect(version).toBe(5)
+  expect(version).toBe(6)
   expect(state.government.economy.mode).toBe('manual')
   expect(state.countries.RUS.economy.projects[0]).toMatchObject({
     target: 'infrastructure',
@@ -89,7 +89,7 @@ test('скачанный JSON переносит весь снимок, неуд
   await step.click()
   await expect(date).toHaveText('02 января 2027')
   const exported = await downloadSave(page)
-  expect(exported.version).toBe(5)
+  expect(exported.version).toBe(6)
   expect(Object.keys(exported.state.countries)).toHaveLength(16)
   await step.click()
   await expect(date).toHaveText('03 января 2027')

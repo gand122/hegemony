@@ -16,7 +16,9 @@ import {
   taskSchema,
   limitSchema,
 } from './government/model'
+import { scienceAction } from './science/model'
 export const commandSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('science'), serial: amount, action: scienceAction }),
   z.strictObject({ type: z.literal('start'), player: countryId, seed: seedSchema }),
   z.strictObject({ type: z.literal('stepDay'), expectedDay: amount }),
   z.strictObject({ type: z.literal('tick'), expectedDay: amount }),

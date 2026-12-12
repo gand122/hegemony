@@ -4,6 +4,7 @@ import { pendingEvents } from './events'
 import { RULESET, type CountryState, type WorldState } from './model'
 import { initialEconomy, initialRoutesForWorld } from './economy/scenario'
 import { monthIndex } from './calendar'
+import { newScience } from './science/model'
 import { newGovernment } from './government/model'
 import { initialSupplyRandom } from './random'
 
@@ -41,5 +42,6 @@ export function initialWorld(
     economicStartTurn: monthIndex(date),
     decisionSerial: 0,
     government: newGovernment(),
+    science: newScience(),
   }
 }

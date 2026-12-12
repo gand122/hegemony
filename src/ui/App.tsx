@@ -10,6 +10,7 @@ import {
   Focus,
 } from 'lucide-react'
 import { CommandBrief, Tutorial, type Section, type Visit } from './economy/Briefing'
+import type { Target } from '../engine/economy/model'
 import type { Good } from '../data/resources'
 import { connectClock } from '../app/clock'
 import { Simulation } from './Simulation'
@@ -26,6 +27,7 @@ import { Journal } from './Journal'
 import { Settings } from './Settings'
 import { SystemCatalog, Systems } from './Systems'
 
+const SciencePage = lazy(() => import('./science/SciencePage'))
 const EconomyPage = lazy(() => import('./economy/EconomyPage'))
 const Finances = lazy(() => import('./Finances'))
 type Modal = 'settings' | 'profile' | 'systems' | 'finance' | 'atlas' | null
@@ -34,10 +36,12 @@ export function App() {
   const [page, setPage] = useState<Page>('overview')
   const [section, setSection] = useState<Section>('home')
   const [good, setGood] = useState<Good>()
-  const visit: Visit = (next, resource) => {
+  const [target, setTarget] = useState<Target>()
+  const visit: Visit = (next, resource, industry) => {
     navigate('economy')
     setSection(next)
     setGood(resource)
+    setTarget(industry)
   }
   const [selection, select] = useState<CountryId | null>(null)
   const [focus, setFocus] = useState<CountryId | null>(null)
@@ -51,6 +55,7 @@ export function App() {
     if (next === 'economy') {
       setSection('home')
       setGood(undefined)
+      setTarget(undefined)
     }
     setPage(next)
     setFocus(null)
@@ -60,6 +65,7 @@ export function App() {
   const title = {
     overview: t.commandCenter,
     economy: t.ministry.title,
+    science: t.research.title,
     directory: t.countryDirectory,
     journal: t.eventLog,
     simulation: t.simulation,
@@ -152,9 +158,17 @@ export function App() {
                   expand={() => setModal('atlas')}
                 />
                 <Dossier id={selected} world={world} more={() => setModal('profile')} />
-                <Systems all={() => setModal('systems')} finances={() => navigate('economy')} />
+                <Systems
+                  science={() => navigate('science')}
+                  all={() => setModal('systems')}
+                  finances={() => navigate('economy')}
+                />
                 <Journal world={world} compact open={() => navigate('journal')} />
               </div>
+            ) : page === 'science' ? (
+              <Suspense fallback={<p className="opening">{t.loading}</p>}>
+                <SciencePage world={world} visit={visit} />
+              </Suspense>
             ) : page === 'economy' ? (
               <Suspense fallback={<p className="opening">{t.loading}</p>}>
                 <EconomyPage
@@ -162,6 +176,7 @@ export function App() {
                   tab={section}
                   visit={visit}
                   good={good}
+                  target={target}
                   ledger={() => setModal('finance')}
                 />
               </Suspense>
@@ -188,7 +203,7 @@ export function App() {
               <span>
                 <span className="footer-brand">HEGEMONY</span>
                 <em />
-                v0.3.1
+                v0.4.0
               </span>
               {page !== 'overview' && (
                 <span>

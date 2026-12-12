@@ -4,6 +4,7 @@ import { HISTORY_LIMIT, type CountryState, type World } from '../model'
 import { closeBudget } from './budget'
 import { commissionFinished, type Period } from './production'
 import { bounded, rate, references, storageLimit } from './scenario'
+import { finishResearch } from '../science/month'
 import { openMarkets } from './forecast'
 import { executePurchases, manageInvestment, needs, proposals } from './minister'
 
@@ -71,6 +72,7 @@ export function settleEconomies(world: World, turn: number) {
   const orders = needs(world)
   const periods = openMarkets(world, turn)
   executePurchases(world, periods, turn, orders)
+  finishResearch(world, turn)
   for (const id of countryIds) {
     const c = world.countries[id],
       e = c.economy,

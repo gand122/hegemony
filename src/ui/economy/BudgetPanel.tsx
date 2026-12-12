@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Landmark, ReceiptText } from 'lucide-react'
 import { countries } from '../../data/countries'
 import { money, t } from '../../i18n'
+import { fundingPlan, limit } from '../../engine/science/rules'
 import { planBudget } from '../../engine/economy/budget'
 import { monthIndex } from '../../engine/calendar'
 import { outlay, policySchema, revenue, type Policy } from '../../engine/economy/model'
@@ -23,6 +24,11 @@ export function BudgetPanel({
   const estimate = valid
     ? planBudget(world.player, { ...e, policy: draft }, world.seed, monthIndex(world.date) + 1)
     : null
+  const s = world.science[world.player]
+  const allocation = estimate
+    ? fundingPlan(world, world.player, limit(estimate.b.services, s), s.queue[0] ?? null)
+    : null
+  const science = allocation ? allocation.training + allocation.research : 0
   const fields: [keyof Policy, number, number][] = [
     ['incomeTax', 0, 50],
     ['businessTax', 0, 50],
@@ -84,7 +90,8 @@ export function BudgetPanel({
                   <Ledger
                     rows={[
                       [l.income, money(revenue(estimate.b))],
-                      [l.services, money(estimate.b.services)],
+                      [l.services, money(estimate.b.services - science)],
+                      [l.research, money(science)],
                       [l.tabs.industry, money(estimate.industry)],
                       [l.infrastructure, money(estimate.infrastructure)],
                     ]}
@@ -127,7 +134,10 @@ export function BudgetPanel({
               {l.income} · {money(revenue(b))}
             </h3>
             <Ledger
-              rows={(['wages', 'profits', 'dividends'] as const).map((k) => [l[k], money(b[k])])}
+              rows={(['wages', 'profits', 'dividends'] as const).map((k) => [
+                l[k],
+                money(b[k] ?? 0),
+              ])}
             />
             <h3>
               {l.expenses} · {money(outlay(b))}
@@ -136,6 +146,7 @@ export function BudgetPanel({
               rows={(
                 [
                   'services',
+                  'research',
                   'industryUpkeep',
                   'infrastructureUpkeep',
                   'industryWorks',
@@ -143,7 +154,7 @@ export function BudgetPanel({
                   'interest',
                   'refunds',
                 ] as const
-              ).map((k) => [l[k], money(b[k])])}
+              ).map((k) => [l[k], money(b[k] ?? 0)])}
             />
             <h3>{l.financing}</h3>
             <Ledger

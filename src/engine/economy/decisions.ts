@@ -7,6 +7,8 @@ import { routeKey, tradable } from './trade'
 import { commission } from './works'
 export { projectBlock } from './works'
 import { lesson } from '../government/tutorial'
+import { scienceDecision } from '../science/commands'
+import { restricted } from '../science/rules'
 import { govern } from './minister'
 const matching = (world: World, partner: CountryId, good: Good) =>
   world.routes.findIndex(
@@ -24,6 +26,9 @@ export function decide(world: World, cmd: Decision) {
   if (cmd.serial !== world.decisionSerial) throw new GameError('STALE_TURN')
   const e = world.countries[world.player].economy
   switch (cmd.type) {
+    case 'science':
+      scienceDecision(world, cmd.action)
+      break
     case 'setPolicy':
       e.policy = cmd.policy
       break
@@ -39,6 +44,15 @@ export function decide(world: World, cmd: Decision) {
     case 'signTrade': {
       if (tradeBlock(world, cmd.partner, cmd.good)) throw new GameError('INVALID_COMMAND')
       const importing = cmd.direction === 'import'
+      if (
+        restricted(
+          world,
+          importing ? cmd.partner : world.player,
+          importing ? world.player : cmd.partner,
+          cmd.good
+        )
+      )
+        throw new GameError('INVALID_COMMAND')
       world.routes.push({
         seller: importing ? cmd.partner : world.player,
         buyer: importing ? world.player : cmd.partner,

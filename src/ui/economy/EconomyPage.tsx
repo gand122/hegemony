@@ -15,6 +15,7 @@ import {
 import { useSession } from '../../app/store'
 import { dateLabel, t } from '../../i18n'
 import type { World } from '../../engine/model'
+import type { Target } from '../../engine/economy/model'
 import type { Good } from '../../data/resources'
 import { FlagImage } from '../Dossier'
 import { Summary } from './Summary'
@@ -49,12 +50,14 @@ export default function EconomyPage({
   ledger,
   tab,
   good,
+  target,
   visit,
 }: {
   world: World
   ledger: () => void
   tab: Section
   good: Good | undefined
+  target: Target | undefined
   visit: Visit
 }) {
   const [expanded, expand] = useState(world.government.level === 'expert')
@@ -145,7 +148,7 @@ export default function EconomyPage({
       {tab === 'minister' && <Cabinet {...props} />}
       {tab === 'summary' && <Summary world={world} />}
       {tab === 'budget' && <BudgetPanel {...props} ledger={ledger} />}
-      {tab === 'industry' && <IndustryPanel {...props} />}
+      {tab === 'industry' && <IndustryPanel {...props} initial={target} />}
       {tab === 'market' && <Markets world={world} initial={good} />}
       {tab === 'trade' && <TradePanel {...props} initial={good} />}
     </div>

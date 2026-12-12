@@ -55,9 +55,14 @@ export function TradePanel({
             <label>
               {l.partner}
               <select value={partner} onChange={(ev) => setPartner(ev.target.value as CountryId)}>
-                {offers.map(({ id, capacity, block }) => (
+                {offers.map(({ id, capacity, block, constraint }) => (
                   <option key={id} value={id}>
-                    {t.countries[id].name} · {block ? l.blocks[block] : capacity + ' ' + l.lots}
+                    {t.countries[id].name} ·{' '}
+                    {block
+                      ? l.blocks[block]
+                      : constraint === 'restricted'
+                        ? l.routeStatus.restricted
+                        : capacity + ' ' + l.lots}
                   </option>
                 ))}
               </select>
@@ -163,6 +168,7 @@ export function TradePanel({
           rows={[
             [l.currency, money(e.fx)],
             [l.importBill, money(e.importBill)],
+            [t.research.licenseBill, money(world.science[world.player].last.license)],
             [l.exportSales, money(e.exportSales)],
             [l.metrics.importShare, percent(e.importShare)],
           ]}

@@ -243,7 +243,7 @@ describe('Налоги, торговля и сохранения', () => {
     }
     expect(next(m)).toEqual(next(restore(m)))
     expect(next(m).history.map((p) => p.turn)).toEqual([2])
-    expect(encodeSave(m).version).toBe(5)
+    expect(encodeSave(m).version).toBe(6)
   })
   it('отклоняет повреждённые балансы, валютные проводки и историю', () => {
     const w = next(start())

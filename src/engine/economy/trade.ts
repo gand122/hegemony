@@ -3,6 +3,7 @@ import type { CountryId } from '../../data/countries'
 import type { World } from '../model'
 import type { Period } from './production'
 import type { Route } from './model'
+import { restricted } from '../science/rules'
 import { storageLimit } from './scenario'
 
 export const tradable = goodIds.filter((g) => !['freight', 'software', 'defence'].includes(g))
@@ -21,6 +22,13 @@ export function quote(world: World, periods: Periods, route: Pair) {
   const supply = periods[route.seller],
     receipt = periods[route.buyer]
   const price = Math.max(1, Math.round((from.price + to.price) / 2))
+  if (restricted(world, route.seller, route.buyer, route.good))
+    return {
+      price,
+      capacity: 0,
+      constraint: 'restricted' as const,
+      reserve: supply.household[route.good],
+    }
   const limits: [Route['constraint'], number][] = [
     ['stock', Math.max(0, from.stock - supply.household[route.good])],
     ['storage', Math.max(0, storageLimit(route.buyer, route.good) - to.stock)],
@@ -50,7 +58,7 @@ export function ship(world: World, periods: Periods, route: Route) {
   const { capacity, price, constraint } = quote(world, periods, route)
   const shipped = Math.min(route.quantity, capacity)
   route.constraint = shipped < route.quantity ? constraint : 'none'
-  from.demand += route.quantity
+  if (constraint !== 'restricted') from.demand += route.quantity
   route.shipped = shipped
   route.price = price
   from.stock -= shipped
