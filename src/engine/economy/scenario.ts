@@ -15,6 +15,12 @@ function reference(id: CountryId) {
   const c = countries[id]
   const scale = Math.max(3, Math.round(Math.sqrt(c.gdp / 90000)))
   const cycles = 4 * scale
+  // Existing port networks can clear the initial contracts under normal upkeep.
+  // Actual shipments still require production, freight, stock and money.
+  const freightBase = Math.max(
+    cycles,
+    Math.ceil(initialRoutes.reduce((n, [a, b, , q]) => n + (a === id || b === id ? q : 0), 0) / 2)
+  )
   const plants = byKey(sectors, (s) => {
     const [a, b, weak] = specialities[id]
     const count = Math.max(
@@ -50,6 +56,7 @@ function reference(id: CountryId) {
   return {
     scale,
     cycles,
+    freightBase,
     plants,
     lines,
     use,
@@ -121,7 +128,8 @@ export function initialEconomy(
   id: CountryId,
   population: number,
   treasury: number,
-  gdp: number
+  gdp: number,
+  bondBase = 0
 ): Economy {
   const r = references[id],
     c = countries[id]
@@ -129,7 +137,8 @@ export function initialEconomy(
   return {
     gdp,
     treasury,
-    debt: 0,
+    debt: bondBase,
+    bondBase,
     privateCapital: c.monthlyExpenses,
     fx: c.monthlyRevenue * 2,
     openingFx: c.monthlyRevenue * 2,

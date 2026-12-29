@@ -22,7 +22,7 @@ test('локальный запуск, расчёт в Worker, журнал и �
   await advance(page)
   await expect(date(page)).toHaveText('01 февраля 2027')
   await expect(page.getByRole('region', { name: 'Досье государства' })).toContainText(
-    '187,51 млрд $'
+    '186,82 млрд $'
   )
   await page.reload()
   await expect(date(page)).toHaveText('01 февраля 2027')
@@ -57,7 +57,7 @@ test('атлас, выбор страны и справочник систем',
   )
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Все системы' }).click()
-  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(5)
+  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(4)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Государства', exact: true }).click()
   await page.getByRole('textbox', { name: 'Найти государство' }).fill('Берлин')

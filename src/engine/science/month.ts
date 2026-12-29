@@ -1,3 +1,4 @@
+import { inOffice } from '../politics/scenario'
 import { countries, countryIds, type CountryId } from '../../data/countries'
 import { catalog, technologyIds, type Tech } from '../../data/technologies'
 import { rank } from '../government/mandate'
@@ -6,8 +7,8 @@ import type { BudgetPlan } from '../economy/budget'
 import { block, cost, fee, limit, fundingPlan, equipment, benefit } from './rules'
 import type { ScienceState } from './model'
 
-// Только приоритеты иностранных программ. Фазы, цены и ограничения общие для всех.
-function foreignProject(w: World, id: CountryId) {
+// Выбор проекта правительством ИИ. Стадии, цены и ограничения общие для всех.
+function governmentProject(w: World, id: CountryId) {
   const s = w.science[id]
   const first = s.queue[0]
   if (first && !block(w, id, first)) return
@@ -119,5 +120,7 @@ export function finishResearch(w: World, turn: number) {
     }
     transferLicense(w, id)
   }
-  for (const id of countryIds) if (id !== w.player) foreignProject(w, id)
+  for (const id of countryIds) {
+    if (id !== w.player || (!inOffice(w) && !w.science[id].queue.length)) governmentProject(w, id)
+  }
 }

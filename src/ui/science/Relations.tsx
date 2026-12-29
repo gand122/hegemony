@@ -9,6 +9,7 @@ import {
 import { money, t } from '../../i18n'
 import { countryIds, type CountryId } from '../../data/countries'
 import { technologyIds } from '../../data/technologies'
+import { cooperation } from '../../engine/politics/links'
 import { fee, metrics, dealBlock } from '../../engine/science/rules'
 import { FlagImage } from '../Dossier'
 import { Ledger, Panel } from '../economy/shared'
@@ -82,7 +83,13 @@ export function Partners({
             <>
               <Ledger
                 rows={[
-                  [l.forecast, '+' + Math.round(other.education / 3) + ' ' + t.eco.pp],
+                  [
+                    l.forecast,
+                    '+' +
+                      Math.max(0, Math.round(other.education / 3) + cooperation(w, id, partner)) +
+                      ' ' +
+                      t.eco.pp,
+                  ],
                   [l.migration, s.migration],
                 ]}
               />

@@ -4,6 +4,7 @@ import type { Sector } from '../../data/industries'
 import type { Good } from '../../data/resources'
 import type { World } from '../model'
 import type { ScienceState } from './model'
+import { cooperation } from '../politics/links'
 import { planBudget } from '../economy/budget'
 import { rank } from '../government/mandate'
 import { strategies } from '../../data/strategies'
@@ -59,14 +60,17 @@ export function limit(services: number, s: ScienceState) {
 }
 export function forecastLimit(w: World, id: CountryId) {
   return limit(
-    planBudget(id, w.countries[id].economy, w.seed, monthIndex(w.date) + 1).b.services,
+    planBudget(id, w.countries[id].economy, w.seed, monthIndex(w.date) + 1, w.domestic[id]).b
+      .services,
     w.science[id]
   )
 }
 export function rate(w: World, id: CountryId, tech: Tech) {
   const s = w.science[id],
     partner = s.joint?.tech === tech ? s.joint.partner : null
-  const collaboration = partner ? Math.round(w.science[partner].education / 3) : 0
+  const collaboration = partner
+    ? Math.max(0, Math.round(w.science[partner].education / 3) + cooperation(w, id, partner))
+    : 0
   const license = s.progress[tech].licensor ? 40 : 0
   const base = 40 + s.education + 15 * s.labs + Math.min(50, metrics(w, id).teams * 2)
   return s.funding === 0

@@ -47,7 +47,13 @@ test('Первые 100 дней от первого доклада до реал
 })
 test('советник ведёт к доступному поставщику нужного товара', async ({ page }) => {
   await open(page)
-  await button(page, 'Завершить месяц').click()
+  // В стартовом сценарии 0.5 электроника исчерпывается после восьмого закрытия.
+  for (let month = 0; month < 8; month++) {
+    const date = page.getByTestId('game-date')
+    const before = await date.textContent()
+    await button(page, 'Завершить месяц').click()
+    await expect(date).not.toHaveText(before!)
+  }
   await button(page, 'Подобрать поставщика').click()
   await expect(page.getByRole('combobox', { name: 'Ресурс', exact: true })).toHaveValue(
     'electronics'

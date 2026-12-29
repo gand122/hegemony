@@ -12,6 +12,8 @@ import {
 import { CommandBrief, Tutorial, type Section, type Visit } from './economy/Briefing'
 import type { Target } from '../engine/economy/model'
 import type { Good } from '../data/resources'
+import { inOffice } from '../engine/politics/scenario'
+import { PoliticalAlert } from './politics/PoliticalAlert'
 import { connectClock } from '../app/clock'
 import { Simulation } from './Simulation'
 import { useSession } from '../app/store'
@@ -27,6 +29,7 @@ import { Journal } from './Journal'
 import { Settings } from './Settings'
 import { SystemCatalog, Systems } from './Systems'
 
+const PoliticsPage = lazy(() => import('./politics/PoliticsPage'))
 const SciencePage = lazy(() => import('./science/SciencePage'))
 const EconomyPage = lazy(() => import('./economy/EconomyPage'))
 const Finances = lazy(() => import('./Finances'))
@@ -45,6 +48,7 @@ export function App() {
   }
   const [selection, select] = useState<CountryId | null>(null)
   const [focus, setFocus] = useState<CountryId | null>(null)
+  const [newPlayer, setNewPlayer] = useState<CountryId>()
   const [modal, setModal] = useState<Modal>(null)
   useEffect(() => {
     void open()
@@ -66,6 +70,7 @@ export function App() {
     overview: t.commandCenter,
     economy: t.ministry.title,
     science: t.research.title,
+    politics: t.domestic.title,
     directory: t.countryDirectory,
     journal: t.eventLog,
     simulation: t.simulation,
@@ -77,7 +82,10 @@ export function App() {
         page={page}
         navigate={navigate}
         ready={!!world}
-        settings={() => setModal('settings')}
+        settings={() => {
+          setNewPlayer(undefined)
+          setModal('settings')
+        }}
       />
       <main className="shell min-w-0">
         {error && (
@@ -142,13 +150,18 @@ export function App() {
               </div>
             </div>
             {world.date.year > HORIZON_YEAR && <p className="section-note">{t.afterHorizon}</p>}
-            {page === 'overview' && <CommandBrief world={world} visit={visit} />}
-            <Tutorial
-              world={world}
-              visit={visit}
-              section={page === 'economy' ? section : null}
-              overview={page === 'overview'}
-            />
+            {page !== 'politics' && (
+              <PoliticalAlert world={world} open={() => navigate('politics')} />
+            )}
+            {inOffice(world) && page === 'overview' && <CommandBrief world={world} visit={visit} />}
+            {inOffice(world) && (
+              <Tutorial
+                world={world}
+                visit={visit}
+                section={page === 'economy' ? section : null}
+                overview={page === 'overview'}
+              />
+            )}
             {page === 'overview' ? (
               <div className="overview">
                 <Atlas
@@ -159,12 +172,17 @@ export function App() {
                 />
                 <Dossier id={selected} world={world} more={() => setModal('profile')} />
                 <Systems
+                  politics={() => navigate('politics')}
                   science={() => navigate('science')}
                   all={() => setModal('systems')}
                   finances={() => navigate('economy')}
                 />
                 <Journal world={world} compact open={() => navigate('journal')} />
               </div>
+            ) : page === 'politics' ? (
+              <Suspense fallback={<p className="opening">{t.loading}</p>}>
+                <PoliticsPage world={world} visit={visit} />
+              </Suspense>
             ) : page === 'science' ? (
               <Suspense fallback={<p className="opening">{t.loading}</p>}>
                 <SciencePage world={world} visit={visit} />
@@ -203,7 +221,7 @@ export function App() {
               <span>
                 <span className="footer-brand">HEGEMONY</span>
                 <em />
-                v0.4.0
+                v0.5.0
               </span>
               {page !== 'overview' && (
                 <span>
@@ -219,6 +237,7 @@ export function App() {
             {modal === 'settings' && (
               <Dialog title={t.settings} onClose={() => setModal(null)}>
                 <Settings
+                  initialPlayer={newPlayer}
                   world={world}
                   done={(id) => {
                     select(id)
@@ -230,6 +249,18 @@ export function App() {
             {modal === 'profile' && (
               <Dialog title={t.dossier} onClose={() => setModal(null)}>
                 <Profile id={selected} world={world} />
+                <div className="dialog-actions">
+                  <button
+                    className="primary wide"
+                    onClick={() => {
+                      setNewPlayer(selected)
+                      setModal('settings')
+                    }}
+                  >
+                    {t.domestic.newCampaign}
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
                 <div className="dialog-actions">
                   {page === 'directory' ? (
                     <button

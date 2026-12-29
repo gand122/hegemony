@@ -1,4 +1,5 @@
-import { countries, countryIds } from '../../data/countries'
+import { debtLimit } from './budget'
+import { countries, countryIds, addedIds, startingDebt } from '../../data/countries'
 import { byKey, goodIds, goods } from '../../data/resources'
 import { industry, sectors } from '../../data/industries'
 import { elapsedDays, monthIndex } from '../calendar'
@@ -48,8 +49,10 @@ export function economicIntegrity(world: World) {
     const e = world.countries[id].economy,
       c = countries[id]
     if (
-      (count === 0) !== (e.budget === null) ||
-      e.debt > Math.floor(c.gdp * 0.6) ||
+      (count === 0 || (turn === world.politicalStartTurn && addedIds.some((k) => k === id))) !==
+        (e.budget === null) ||
+      (e.bondBase && e.bondBase !== startingDebt(id)) ||
+      e.debt > debtLimit(id, e) ||
       e.privateCapital > c.monthlyExpenses * 3
     )
       return false

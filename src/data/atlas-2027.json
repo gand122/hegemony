@@ -1,0 +1,1167 @@
+{
+  "version": "1.0.0",
+  "asOf": "2026-12-26",
+  "references": {
+    "AUSX2025": {
+      "title": "UN Comtrade · HS TOTAL · AUS X",
+      "edition": "2025"
+    },
+    "BRAX2025": {
+      "title": "UN Comtrade · HS TOTAL · BRA X",
+      "edition": "2025"
+    },
+    "BRIN": {
+      "title": "BRIN · Indikator Iptek, Riset, dan Inovasi 2025",
+      "edition": "2025"
+    },
+    "CANX2025": {
+      "title": "UN Comtrade · HS TOTAL · CAN X",
+      "edition": "2025"
+    },
+    "CHNX2025": {
+      "title": "UN Comtrade · HS TOTAL · CHN X",
+      "edition": "2025"
+    },
+    "CIER": {
+      "title": "CIER · Major Economic Indicators for Taiwan · GDP composition",
+      "edition": "2026-05"
+    },
+    "DEUX2025": {
+      "title": "UN Comtrade · HS TOTAL · DEU X",
+      "edition": "2025"
+    },
+    "EA": {
+      "title": "Energy Administration Taiwan · 能源供給概況",
+      "edition": "114 / 2025"
+    },
+    "EG.IMP.CONS.ZS": {
+      "title": "World Bank WDI · Energy imports, net (% of energy use) · IEA",
+      "edition": "2026-12-16"
+    },
+    "FBRUS": {
+      "title": "CIA World Factbook archive · Россия",
+      "edition": "archive 2026-09-11"
+    },
+    "FRAX2025": {
+      "title": "UN Comtrade · HS TOTAL · FRA X",
+      "edition": "2025"
+    },
+    "GASTAT": {
+      "title": "GASTAT · trade partners Q4 2025",
+      "edition": "2025 Q4"
+    },
+    "GB.XPD.RSDV.GD.ZS": {
+      "title": "World Bank WDI · Research and development expenditure (% of GDP)",
+      "edition": "2026-12-16"
+    },
+    "GBRX2025": {
+      "title": "UN Comtrade · HS TOTAL · GBR X",
+      "edition": "2025"
+    },
+    "GGXCNL_NGDP": {
+      "title": "IMF · World Economic Outlook (October 2026) · General government net lending/borrowing",
+      "edition": "2026-10-08"
+    },
+    "GGXWDG_NGDP": {
+      "title": "IMF · World Economic Outlook (October 2026) · General government gross debt",
+      "edition": "2026-10-08"
+    },
+    "IDNX2025": {
+      "title": "UN Comtrade · HS TOTAL · IDN X",
+      "edition": "2025"
+    },
+    "INDX2025": {
+      "title": "UN Comtrade · HS TOTAL · IND X",
+      "edition": "2025"
+    },
+    "IRNX2023": {
+      "title": "UN Comtrade · HS TOTAL · IRN X",
+      "edition": "2023"
+    },
+    "ISRX2025": {
+      "title": "UN Comtrade · HS TOTAL · ISR X",
+      "edition": "2025"
+    },
+    "JPNX2025": {
+      "title": "UN Comtrade · HS TOTAL · JPN X",
+      "edition": "2025"
+    },
+    "KORX2025": {
+      "title": "UN Comtrade · HS TOTAL · KOR X",
+      "edition": "2025"
+    },
+    "LP": {
+      "title": "IMF · World Economic Outlook (October 2026) · Population",
+      "edition": "2026-10-08"
+    },
+    "MSTI": {
+      "title": "OECD · GERD as % GDP",
+      "edition": "1.3 · 2026-12-26"
+    },
+    "NBS": {
+      "title": "NBS China · Statistical Communiqué on National Expenditures on Science and Technology in 2025",
+      "edition": "2026-10-19"
+    },
+    "NGDPD": {
+      "title": "IMF · World Economic Outlook (October 2026) · GDP, current prices",
+      "edition": "2026-10-08"
+    },
+    "NGDP_RPCH": {
+      "title": "IMF · World Economic Outlook (October 2026) · Real GDP growth",
+      "edition": "2026-10-08"
+    },
+    "NSTC": {
+      "title": "NSTC via CNA · Taiwan R&D",
+      "edition": "2026-10-30"
+    },
+    "NV.IND.MANF.ZS": {
+      "title": "World Bank WDI · Manufacturing, value added (% of GDP)",
+      "edition": "2026-12-16"
+    },
+    "PCPIPCH": {
+      "title": "IMF · World Economic Outlook (October 2026) · Inflation rate, average consumer prices",
+      "edition": "2026-10-08"
+    },
+    "POLX2025": {
+      "title": "UN Comtrade · HS TOTAL · POL X",
+      "edition": "2025"
+    },
+    "TURX2025": {
+      "title": "UN Comtrade · HS TOTAL · TUR X",
+      "edition": "2025"
+    },
+    "TWX": {
+      "title": "CBC Taiwan · Annual Report 2025 · real economy / customs",
+      "edition": "2025"
+    },
+    "UKRX2024": {
+      "title": "UN Comtrade · HS TOTAL · UKR X",
+      "edition": "2024"
+    },
+    "UN": {
+      "title": "UN DESA · WPP 2024 · Medium",
+      "edition": "2024"
+    },
+    "USAX2025": {
+      "title": "UN Comtrade · HS TOTAL · USA X",
+      "edition": "2025"
+    }
+  },
+  "rows": {
+    "AUS": {
+      "population": 28078000,
+      "gdp": 2110657,
+      "debtRatio": 52.6,
+      "balance": -3.2,
+      "inflation": 3.9,
+      "growth": 1.9,
+      "outlook": 1.6,
+      "medianAge": 37.7512,
+      "energyImports": {
+        "value": -211.15945,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 30.296,
+        "period": 2025,
+        "source": "AUSX2025",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 5.25955,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 1.68215,
+        "period": 2023,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "RCEP",
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 49,
+        "manufacturing": 42,
+        "research": 24,
+        "energy": 100,
+        "spread": 70,
+        "military": 54,
+        "precision": 61,
+        "application": 56
+      }
+    },
+    "BRA": {
+      "population": 214142000,
+      "gdp": 2654761,
+      "debtRatio": 97,
+      "balance": -8.1,
+      "inflation": 4.4,
+      "growth": 2.2,
+      "outlook": 1.9,
+      "medianAge": 33.9418,
+      "energyImports": {
+        "value": -10.84404,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 28.686,
+        "period": 2025,
+        "source": "BRAX2025",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 11.77226,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 1.19379,
+        "period": 2023,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO",
+        "MERCOSUR"
+      ],
+      "scores": {
+        "scale": 52,
+        "manufacturing": 56,
+        "research": 17,
+        "energy": 100,
+        "spread": 71,
+        "military": 50,
+        "precision": 74,
+        "application": 57
+      }
+    },
+    "CAN": {
+      "population": 41432000,
+      "gdp": 2490256,
+      "debtRatio": 115.6,
+      "balance": -2.5,
+      "inflation": 2.8,
+      "growth": 1.1,
+      "outlook": 1.7,
+      "medianAge": 40.3426,
+      "energyImports": {
+        "value": -95.02165,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 72.276,
+        "period": 2025,
+        "source": "CANX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 9.32447,
+        "period": 2022,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 1.80538,
+        "period": 2025,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "NATO",
+        "WTO",
+        "OECD",
+        "USMCA"
+      ],
+      "scores": {
+        "scale": 52,
+        "manufacturing": 53,
+        "research": 26,
+        "energy": 100,
+        "spread": 28,
+        "military": 54,
+        "precision": 72,
+        "application": 71
+      }
+    },
+    "CHN": {
+      "population": 1401733000,
+      "gdp": 21546403,
+      "debtRatio": 104.4,
+      "balance": -8,
+      "inflation": 1,
+      "growth": 4.5,
+      "outlook": 4,
+      "medianAge": 39.0659,
+      "energyImports": {
+        "value": 24.0192,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 11.148,
+        "period": 2025,
+        "source": "CHNX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 24.73444,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 2.8,
+        "period": 2025,
+        "source": "NBS",
+        "status": "published"
+      },
+      "memberships": [
+        "RCEP",
+        "WTO"
+      ],
+      "scores": {
+        "scale": 88,
+        "manufacturing": 97,
+        "research": 40,
+        "energy": 76,
+        "spread": 89,
+        "military": 85,
+        "precision": 100,
+        "application": 94
+      }
+    },
+    "DEU": {
+      "population": 83278000,
+      "gdp": 5471299,
+      "debtRatio": 64.6,
+      "balance": -4.3,
+      "inflation": 2.7,
+      "growth": 1.3,
+      "outlook": 1.1,
+      "medianAge": 45.1468,
+      "energyImports": {
+        "value": 70.25845,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 9.373,
+        "period": 2025,
+        "source": "DEUX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 17.38063,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 3.13169,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "NATO",
+        "EU",
+        "WTO",
+        "OECD",
+        "EU-UA DCFTA"
+      ],
+      "scores": {
+        "scale": 66,
+        "manufacturing": 73,
+        "research": 45,
+        "energy": 30,
+        "spread": 91,
+        "military": 68,
+        "precision": 95,
+        "application": 76
+      }
+    },
+    "FRA": {
+      "population": 69082000,
+      "gdp": 3554155,
+      "debtRatio": 118.5,
+      "balance": -5.4,
+      "inflation": 2.4,
+      "growth": 0.4,
+      "outlook": 0.7,
+      "medianAge": 41.8171,
+      "energyImports": {
+        "value": 41.75489,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 13.371,
+        "period": 2025,
+        "source": "FRAX2025",
+        "status": "published"
+      },
+      "market": "DEU",
+      "manufacturing": {
+        "value": 9.44826,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 2.17817,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "NATO",
+        "EU",
+        "WTO",
+        "OECD",
+        "EU-UA DCFTA"
+      ],
+      "scores": {
+        "scale": 59,
+        "manufacturing": 59,
+        "research": 31,
+        "energy": 58,
+        "spread": 87,
+        "military": 66,
+        "precision": 87,
+        "application": 81
+      }
+    },
+    "GBR": {
+      "population": 69850000,
+      "gdp": 4268446,
+      "debtRatio": 102,
+      "balance": -3.8,
+      "inflation": 3.3,
+      "growth": 1.3,
+      "outlook": 1.2,
+      "medianAge": 39.7818,
+      "energyImports": {
+        "value": 47.55926,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 15.868,
+        "period": 2025,
+        "source": "GBRX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 7.66565,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 2.63629,
+        "period": 2023,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "NATO",
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 62,
+        "manufacturing": 58,
+        "research": 38,
+        "energy": 52,
+        "spread": 84,
+        "military": 68,
+        "precision": 79,
+        "application": 78
+      }
+    },
+    "IDN": {
+      "population": 287198000,
+      "gdp": 1479954,
+      "debtRatio": 41.7,
+      "balance": -2.9,
+      "inflation": 3.3,
+      "growth": 5.1,
+      "outlook": 5.1,
+      "medianAge": 29.8305,
+      "energyImports": {
+        "value": -92.8486,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 23.796,
+        "period": 2025,
+        "source": "IDNX2025",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 19.06511,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.23,
+        "period": 2024,
+        "source": "BRIN",
+        "status": "estimate"
+      },
+      "memberships": [
+        "RCEP",
+        "WTO"
+      ],
+      "scores": {
+        "scale": 45,
+        "manufacturing": 57,
+        "research": 3,
+        "energy": 100,
+        "spread": 76,
+        "military": 42,
+        "precision": 68,
+        "application": 45
+      }
+    },
+    "IND": {
+      "population": 1476626000,
+      "gdp": 4060207,
+      "debtRatio": 83.1,
+      "balance": -7.5,
+      "inflation": 5,
+      "growth": 7,
+      "outlook": 7,
+      "medianAge": 28.0598,
+      "energyImports": {
+        "value": 36.03053,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 20.766,
+        "period": 2025,
+        "source": "INDX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 13.52343,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.81699,
+        "period": 2022,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO"
+      ],
+      "scores": {
+        "scale": 61,
+        "manufacturing": 66,
+        "research": 12,
+        "energy": 64,
+        "spread": 79,
+        "military": 65,
+        "precision": 83,
+        "application": 67
+      }
+    },
+    "IRN": {
+      "population": 87934000,
+      "gdp": 311950,
+      "debtRatio": 39.1,
+      "balance": -7.1,
+      "inflation": 78.6,
+      "growth": -7.6,
+      "outlook": 3.6,
+      "medianAge": 32.8663,
+      "energyImports": {
+        "value": -27.7552,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 27.078,
+        "period": 2023,
+        "source": "IRNX2023",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 21.13709,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.68399,
+        "period": 2021,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "OPEC"
+      ],
+      "scores": {
+        "scale": 22,
+        "manufacturing": 39,
+        "research": 10,
+        "energy": 100,
+        "spread": 73,
+        "military": 37,
+        "precision": 63,
+        "application": 51
+      }
+    },
+    "ISR": {
+      "population": 10312000,
+      "gdp": 746982,
+      "debtRatio": 68.8,
+      "balance": -5.8,
+      "inflation": 1.8,
+      "growth": 4.5,
+      "outlook": 4.4,
+      "medianAge": 29.1497,
+      "energyImports": {
+        "value": 4.73933,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 27.468,
+        "period": 2025,
+        "source": "ISRX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 11.24222,
+        "period": 2024,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 6.76118,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 30,
+        "manufacturing": 37,
+        "research": 97,
+        "energy": 95,
+        "spread": 73,
+        "military": 57,
+        "precision": 72,
+        "application": 73
+      }
+    },
+    "JPN": {
+      "population": 122656000,
+      "gdp": 4341986,
+      "debtRatio": 199.4,
+      "balance": -1.4,
+      "inflation": 2,
+      "growth": 0.7,
+      "outlook": 0.7,
+      "medianAge": 48.9585,
+      "energyImports": {
+        "value": 87.27602,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 18.586,
+        "period": 2025,
+        "source": "JPNX2025",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 18.81744,
+        "period": 2024,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 3.62319,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "RCEP",
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 63,
+        "manufacturing": 72,
+        "research": 52,
+        "energy": 13,
+        "spread": 81,
+        "military": 65,
+        "precision": 96,
+        "application": 86
+      }
+    },
+    "KOR": {
+      "population": 51615000,
+      "gdp": 2245847,
+      "debtRatio": 47.3,
+      "balance": -1.3,
+      "inflation": 2.7,
+      "growth": 3.3,
+      "outlook": 2.8,
+      "medianAge": 44.4859,
+      "energyImports": {
+        "value": 83.24271,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 18.427,
+        "period": 2025,
+        "source": "KORX2025",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 27.79549,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 5.12528,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "RCEP",
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 49,
+        "manufacturing": 66,
+        "research": 73,
+        "energy": 17,
+        "spread": 82,
+        "military": 62,
+        "precision": 96,
+        "application": 90
+      }
+    },
+    "POL": {
+      "population": 36333000,
+      "gdp": 1133088,
+      "debtRatio": 66.6,
+      "balance": -7.2,
+      "inflation": 3.2,
+      "growth": 3.4,
+      "outlook": 2.5,
+      "medianAge": 41.3098,
+      "energyImports": {
+        "value": 46.78462,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 26.964,
+        "period": 2025,
+        "source": "POLX2025",
+        "status": "published"
+      },
+      "market": "DEU",
+      "manufacturing": {
+        "value": 14.85406,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 1.40903,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "NATO",
+        "EU",
+        "WTO",
+        "OECD",
+        "EU-UA DCFTA"
+      ],
+      "scores": {
+        "scale": 39,
+        "manufacturing": 48,
+        "research": 20,
+        "energy": 53,
+        "spread": 73,
+        "military": 55,
+        "precision": 78,
+        "application": 60
+      }
+    },
+    "RUS": {
+      "population": 143394000,
+      "gdp": 2861156,
+      "debtRatio": 19.3,
+      "balance": -3.2,
+      "inflation": 6.1,
+      "growth": 0.9,
+      "outlook": 0.9,
+      "medianAge": 39.4535,
+      "energyImports": {
+        "value": -70.73067,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 33,
+        "period": 2023,
+        "source": "FBRUS",
+        "status": "estimate"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 13.65581,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.93165,
+        "period": 2024,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO",
+        "EAEU"
+      ],
+      "scores": {
+        "scale": 54,
+        "manufacturing": 60,
+        "research": 13,
+        "energy": 100,
+        "spread": 67,
+        "military": 76,
+        "precision": 74,
+        "application": 68
+      }
+    },
+    "SAU": {
+      "population": 36726000,
+      "gdp": 1343346,
+      "debtRatio": 35.4,
+      "balance": -6.5,
+      "inflation": 1.9,
+      "growth": -3.3,
+      "outlook": 7.9,
+      "medianAge": 29.2468,
+      "energyImports": {
+        "value": -151.43598,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 13.1,
+        "period": "2025 Q4",
+        "source": "GASTAT",
+        "status": "published"
+      },
+      "market": "CHN",
+      "manufacturing": {
+        "value": 15.96786,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.62681,
+        "period": 2024,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO",
+        "OPEC"
+      ],
+      "scores": {
+        "scale": 42,
+        "manufacturing": 52,
+        "research": 9,
+        "energy": 100,
+        "spread": 87,
+        "military": 61,
+        "precision": 57,
+        "application": 42
+      }
+    },
+    "TUR": {
+      "population": 86245000,
+      "gdp": 1817987,
+      "debtRatio": 22.5,
+      "balance": -3.1,
+      "inflation": 31.2,
+      "growth": 2.7,
+      "outlook": 3.6,
+      "medianAge": 32.5197,
+      "energyImports": {
+        "value": 70.08814,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 8.114,
+        "period": 2025,
+        "source": "TURX2025",
+        "status": "published"
+      },
+      "market": "DEU",
+      "manufacturing": {
+        "value": 15.58224,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 1.4619,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "published"
+      },
+      "memberships": [
+        "NATO",
+        "WTO",
+        "OECD"
+      ],
+      "scores": {
+        "scale": 46,
+        "manufacturing": 55,
+        "research": 21,
+        "energy": 30,
+        "spread": 92,
+        "military": 54,
+        "precision": 81,
+        "application": 62
+      }
+    },
+    "TWN": {
+      "population": 23198000,
+      "gdp": 1019596,
+      "debtRatio": 21.1,
+      "balance": 0.3,
+      "inflation": 2,
+      "growth": 10.7,
+      "outlook": 4.3,
+      "medianAge": 43.5379,
+      "energyImports": {
+        "value": 95.4,
+        "period": 2025,
+        "source": "EA",
+        "status": "published"
+      },
+      "grossEnergy": true,
+      "exportShare": {
+        "value": 30.9,
+        "period": 2025,
+        "source": "TWX",
+        "status": "published"
+      },
+      "market": "USA",
+      "manufacturing": {
+        "value": 38.54,
+        "period": 2025,
+        "source": "CIER",
+        "status": "published"
+      },
+      "research": {
+        "value": 3.96,
+        "period": 2025,
+        "source": "NSTC",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO"
+      ],
+      "scores": {
+        "scale": 37,
+        "manufacturing": 60,
+        "research": 57,
+        "energy": 5,
+        "spread": 69,
+        "military": 45,
+        "precision": 95,
+        "application": 75
+      }
+    },
+    "UKR": {
+      "population": 32423000,
+      "gdp": 229406,
+      "debtRatio": 111.8,
+      "balance": -11.3,
+      "inflation": 8.9,
+      "growth": 1,
+      "outlook": 3.5,
+      "medianAge": 41.9843,
+      "energyImports": {
+        "value": 23.22557,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 11.283,
+        "period": 2024,
+        "source": "UKRX2024",
+        "status": "published"
+      },
+      "market": "POL",
+      "manufacturing": {
+        "value": 8.3187,
+        "period": 2025,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 0.36971,
+        "period": 2024,
+        "source": "GB.XPD.RSDV.GD.ZS",
+        "status": "published"
+      },
+      "memberships": [
+        "WTO",
+        "EU-UA DCFTA"
+      ],
+      "scores": {
+        "scale": 13,
+        "manufacturing": 18,
+        "research": 5,
+        "energy": 77,
+        "spread": 89,
+        "military": 63,
+        "precision": 57,
+        "application": 59
+      }
+    },
+    "USA": {
+      "population": 342838000,
+      "gdp": 32642373,
+      "debtRatio": 126.8,
+      "balance": -8.5,
+      "inflation": 3.6,
+      "growth": 2.3,
+      "outlook": 2.3,
+      "medianAge": 38.023,
+      "energyImports": {
+        "value": -9.78127,
+        "period": 2024,
+        "source": "EG.IMP.CONS.ZS",
+        "status": "published"
+      },
+      "grossEnergy": false,
+      "exportShare": {
+        "value": 15.523,
+        "period": 2025,
+        "source": "USAX2025",
+        "status": "published"
+      },
+      "market": "MEX",
+      "manufacturing": {
+        "value": 9.88313,
+        "period": 2024,
+        "source": "NV.IND.MANF.ZS",
+        "status": "published"
+      },
+      "research": {
+        "value": 3.44486,
+        "period": 2024,
+        "source": "MSTI",
+        "status": "estimate"
+      },
+      "memberships": [
+        "NATO",
+        "WTO",
+        "OECD",
+        "USMCA"
+      ],
+      "scores": {
+        "scale": 96,
+        "manufacturing": 90,
+        "research": 49,
+        "energy": 100,
+        "spread": 84,
+        "military": 97,
+        "precision": 98,
+        "application": 93
+      }
+    }
+  }
+}

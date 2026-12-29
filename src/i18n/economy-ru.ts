@@ -105,6 +105,8 @@ export const economyRu = {
   profits: 'Налог на прибыль',
   dividends: 'Дивиденды госпредприятий',
   research: 'Наука и образование',
+  benefits: 'Социальное страхование',
+  reserve: 'Подготовка резерва',
   services: 'Текущие услуги',
   interest: 'Проценты по долгу',
   industryUpkeep: 'Содержание предприятий',

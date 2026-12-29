@@ -1,0 +1,135 @@
+.political-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  margin-bottom: 16px;
+  border: 1px solid #55462d;
+  border-radius: 6px;
+  background: #28251c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.political-alert > svg,
+.political-alert strong {
+  color: var(--gold);
+}
+.political-alert p {
+  color: #ced0c5;
+  font-size: 12px;
+}
+.political-alert button {
+  margin-left: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.start-filter {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  height: 40px;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 13px;
+  margin-right: auto;
+}
+.start-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+.directory-card .start-level {
+  margin: 0 0 7px;
+}
+.start-level.easy {
+  color: #8fdbb2;
+}
+.start-level.normal {
+  color: #a7c8ec;
+}
+.start-level.hard {
+  color: var(--gold);
+}
+.start-level.severe {
+  color: #ff9b86;
+}
+.start-preview,
+.start-data {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.start-preview div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 0;
+}
+.start-preview div:first-child {
+  margin: 0 0 8px;
+}
+.start-preview strong,
+.start-preview b {
+  font-weight: 550;
+  color: var(--text);
+  text-align: right;
+}
+.start-preview b {
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.start-preview summary,
+.start-data summary {
+  cursor: pointer;
+  color: var(--gold);
+  margin-top: 6px;
+}
+.start-data > summary {
+  margin-top: 0;
+}
+.start-data summary svg {
+  display: inline;
+  margin: 0 8px 2px 0;
+}
+.start-preview p,
+.start-data p {
+  margin: 10px 0;
+}
+.start-data li {
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.start-data .detail-list > div {
+  align-items: flex-start;
+}
+.start-data .detail-list dd {
+  max-width: 57%;
+  font-size: 12px;
+}
+.start-data .detail-list dt {
+  font-size: 12px;
+}
+@media (max-width: 750px) {
+  .political-alert {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .political-alert > div {
+    flex: 1 1 77%;
+  }
+  .directory-tools {
+    flex-wrap: wrap;
+  }
+  .start-filter {
+    margin: 0;
+  }
+}

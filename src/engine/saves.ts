@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { amount, originalCountryIds } from '../data/countries'
+import { amount, originalCountryIds, previousCountryIds } from '../data/countries'
 import { START_YEAR, calendarAt, monthIndex } from './calendar'
 import { GameError } from './errors'
 import {
@@ -7,6 +7,7 @@ import {
   RULESET,
   v4State,
   v5State,
+  v6State,
   ledgerMatches,
   legacyReportSchema,
   dailyWorldSchema,
@@ -15,12 +16,10 @@ import {
   type WorldState,
 } from './model'
 import { initialEconomy } from './economy/scenario'
-import { countryIds } from '../data/countries'
 import { initialWorld } from './scenario'
 
 import { newGovernment } from './government/model'
-import { newScience } from './science/model'
-export const SAVE_VERSION = 6 as const
+export const SAVE_VERSION = 7 as const
 const current = z.strictObject({ version: z.literal(SAVE_VERSION), state: worldSchema })
 const legacyId = z.enum(originalCountryIds)
 const legacyFields = {
@@ -60,13 +59,15 @@ export function decodeSave(raw: unknown): WorldState {
     meta.data.state.ruleset !==
     (version === SAVE_VERSION
       ? RULESET
-      : version === 5
-        ? 'ministry-1'
-        : version === 4
-          ? 'economy-1'
-          : version === 3
-            ? 'daily-1'
-            : 'foundation-1')
+      : version === 6
+        ? 'science-1'
+        : version === 5
+          ? 'ministry-1'
+          : version === 4
+            ? 'economy-1'
+            : version === 3
+              ? 'daily-1'
+              : 'foundation-1')
   )
     throw new GameError('UNKNOWN_RULESET')
 
@@ -81,7 +82,13 @@ export function decodeSave(raw: unknown): WorldState {
     const old = v2.safeParse(candidate)
     if (!old.success) throw new GameError('INVALID_SAVE')
     const state = old.data.state
-    const world = initialWorld(state.seed, state.player, { ...calendarAt(state.turn), day: 1 })
+    const world = initialWorld(
+      state.seed,
+      state.player,
+      { ...calendarAt(state.turn), day: 1 },
+      undefined,
+      true
+    )
     for (const id of originalCountryIds) world.countries[id].economy.treasury = state.treasury[id]
     world.reports = state.reports
     candidate = { version: SAVE_VERSION, state: world }
@@ -90,8 +97,8 @@ export function decodeSave(raw: unknown): WorldState {
     const old = z.strictObject({ version: z.literal(3), state: dailyWorldSchema }).safeParse(raw)
     if (!old.success) throw new GameError('INVALID_SAVE')
     const s = old.data.state
-    const world = initialWorld(s.seed, s.player, s.date)
-    for (const id of countryIds) {
+    const world = initialWorld(s.seed, s.player, s.date, undefined, true)
+    for (const id of previousCountryIds) {
       const c = s.countries[id]
       world.countries[id] = {
         ...c,
@@ -121,12 +128,26 @@ export function decodeSave(raw: unknown): WorldState {
       state: { ...old.data.state, ruleset: 'ministry-1', government },
     }
   }
-  if (version === 4 || version === 5) {
-    const old = z.strictObject({ version: z.literal(5), state: v5State }).safeParse(candidate)
+  if (version >= 4 && version <= 6) {
+    const old = (
+      version === 6
+        ? z.strictObject({ version: z.literal(6), state: v6State })
+        : z.strictObject({ version: z.literal(5), state: v5State })
+    ).safeParse(candidate)
     if (!old.success) throw new GameError('INVALID_SAVE')
+    const s = old.data.state
+    const base = initialWorld(s.seed, s.player, s.date)
+    // Keep every original ledger and contract. The six additions enter with
+    // opening inventories and no backdated transactions or artificial reports.
     candidate = {
       version: SAVE_VERSION,
-      state: { ...old.data.state, ruleset: RULESET, science: newScience() },
+      state: {
+        ...base,
+        ...s,
+        ruleset: RULESET,
+        countries: { ...base.countries, ...s.countries },
+        science: { ...base.science, ...('science' in s ? s.science : {}) },
+      },
     }
   }
   const decoded = current.safeParse(candidate)

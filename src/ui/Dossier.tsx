@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { countries, type CountryId } from '../data/countries'
 import type { World } from '../engine/model'
+import { AtlasData, Opening } from './politics/Opening'
 import { money, people, number, t } from '../i18n'
 
 export function FlagImage({ id }: { id: CountryId }) {
@@ -125,6 +126,9 @@ export function Profile({ id, world }: { id: CountryId; world: World }) {
         {[
           [t.government, t.countries[id].government],
           [t.regime, t.regimes[c.politics.regime]],
+          [t.domestic.system, t.domestic.systems[world.domestic[id].system]],
+          [t.domestic.ruler, t.domestic.party[world.domestic[id].ruler]],
+          [t.domestic.trust, world.domestic[id].trust + ' / 100'],
           [t.population, people(c.population)],
           [t.gdp, money(c.economy.gdp)],
           [t.treasury, money(c.economy.treasury)],
@@ -154,6 +158,8 @@ export function Profile({ id, world }: { id: CountryId; world: World }) {
           </div>
         ))}
       </dl>
+      <Opening id={id} />
+      <AtlasData id={id} />
       <p className="data-note">
         <BadgeDollarSign size={13} />
         {t.gameData}

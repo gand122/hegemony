@@ -9,6 +9,8 @@ export { projectBlock } from './works'
 import { lesson } from '../government/tutorial'
 import { scienceDecision } from '../science/commands'
 import { restricted } from '../science/rules'
+import { inOffice } from '../politics/scenario'
+import { politicsDecision } from '../politics/commands'
 import { govern } from './minister'
 const matching = (world: World, partner: CountryId, good: Good) =>
   world.routes.findIndex(
@@ -24,8 +26,12 @@ type Decision = Extract<GameCommand, { serial: number }>
 export function decide(world: World, cmd: Decision) {
   if (!world.paused) throw new GameError('INVALID_COMMAND')
   if (cmd.serial !== world.decisionSerial) throw new GameError('STALE_TURN')
+  if (cmd.type !== 'politics' && !inOffice(world)) throw new GameError('INVALID_COMMAND')
   const e = world.countries[world.player].economy
   switch (cmd.type) {
+    case 'politics':
+      politicsDecision(world, cmd.action)
+      break
     case 'science':
       scienceDecision(world, cmd.action)
       break

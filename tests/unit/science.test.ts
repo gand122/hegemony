@@ -1,3 +1,5 @@
+import { newGovernment } from '../../src/engine/government/model'
+import legacyV4 from '../fixtures/economy-v4.json'
 import { it, expect, describe } from 'vitest'
 import { execute, type WorldState as World } from '../../src/engine/engine'
 import { encodeSave, decodeSave, SAVE_VERSION } from '../../src/engine/saves'
@@ -160,7 +162,7 @@ describe('Образование, обмен и управление', () => {
     const stopped = issue(promoted, { kind: 'policy', funding: 0, training: 0 })
     expect(next(stopped).science.RUS.progress).toEqual(state(stopped).progress)
     const removed = issue(promoted, { kind: 'remove', tech: 'smart-grid' })
-    expect(state(add(removed, 'smart-grid')).progress['smart-grid'].paid).toBe(188)
+    expect(state(add(removed, 'smart-grid')).progress['smart-grid'].paid).toBe(183)
     expect(() =>
       execute(removed, { type: 'science', serial: 0, action: { kind: 'remove', tech: 'bio' } })
     ).toThrow('STALE_TURN')
@@ -252,11 +254,12 @@ describe('Образование, обмен и управление', () => {
     }
     expect(w.date).toEqual({ year: 2037, month: 1, day: 1 })
     expect(technologyIds.filter((t) => state(w).progress[t].stage === 4)).toHaveLength(11)
-    expect(spent).toBe(56091)
-    expect(units).toBe(70)
+    expect(spent).toBe(55602)
+    expect(units).toBe(68)
   }, 30000)
   it('продолжает v5 и воспроизводит долгую программу после JSON', () => {
-    const { science, ...legacy } = next(start())
+    const science = start().science
+    const legacy = { ...legacyV4.state, government: newGovernment() }
     const w = decodeSave({ version: 5, state: { ...legacy, ruleset: 'ministry-1' } })
     expect(state(w).queue).toEqual([])
     expect(science.RUS.progress).toEqual(state(w).progress)
@@ -265,6 +268,6 @@ describe('Образование, обмен и управление', () => {
     expect(save.version).toBe(SAVE_VERSION)
     const final = run(active, 24)
     expect(run(decodeSave(JSON.parse(JSON.stringify(save))), 24)).toEqual(final)
-    expect(countryIds.filter((id) => metrics(final, id).stages > 2)).toHaveLength(16)
+    expect(countryIds.filter((id) => metrics(final, id).stages > 2)).toHaveLength(22)
   })
 })

@@ -1,0 +1,195 @@
+.civic-trust,
+.civic-portfolios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.civic-trust > div {
+  padding: 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 12px;
+}
+.civic-trust > div > span:first-child {
+  flex: 0 0 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+.civic-trust strong {
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.civic-trust > div:first-child strong {
+  color: var(--gold);
+}
+.civic-trust small {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.civic-groups,
+.civic-candidates,
+.civic-portfolios {
+  container-type: inline-size;
+}
+.civic-groups {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.civic-groups li {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 10px 24px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.civic-groups li h3 {
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+.civic-groups p,
+.civic-approval,
+.civic-speciality,
+.civic-candidates p,
+.civic-indicators {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.civic-groups .civic-interests,
+.civic-speciality {
+  color: #c9d2c8;
+}
+.civic-groups .civic-interests {
+  margin-top: 4px;
+}
+.civic-approval {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.civic-approval strong {
+  margin-left: auto;
+  color: var(--text);
+  font: 13px var(--mono);
+}
+.civic-groups .pol-bar {
+  margin: 8px 0;
+}
+.civic-portfolios button {
+  min-height: 68px;
+  padding: 11px 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+.civic-portfolios button:hover {
+  border-color: var(--muted);
+}
+.civic-portfolios button[aria-pressed='true'] {
+  border-color: #9c804e;
+  color: var(--gold);
+  background: #353326;
+}
+.civic-portfolios strong,
+.civic-candidate-title strong {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.civic-portfolios button span {
+  display: grid;
+  gap: 4px;
+}
+.civic-portfolios button small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.civic-candidates {
+  margin-top: 13px;
+}
+.civic-candidates > div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.civic-candidate-title,
+.civic-candidate-title span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.civic-candidate-title {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.civic-candidate-title span {
+  font-size: 12px;
+  color: #9dceb3;
+}
+.civic-attributes {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.civic-attributes > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.civic-attributes dd,
+.civic-indicators dd {
+  color: var(--text);
+  font: 13px var(--mono);
+}
+.civic-indicators > div {
+  display: grid;
+  gap: 7px 12px;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: baseline;
+  margin-bottom: 13px;
+}
+.civic-indicators dd:last-child {
+  grid-column: 1 / -1;
+}
+@container (max-width: 485px) {
+  .civic-groups li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .civic-portfolios button {
+    grid-column: 1 / -1;
+    min-height: 58px;
+  }
+  .civic-candidates .civic-attributes {
+    display: grid;
+    gap: 6px;
+  }
+  .civic-candidates .civic-attributes > div {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 400px) {
+  .civic-trust strong {
+    font-size: 22px;
+  }
+  .civic-trust > div > span:first-child {
+    font-size: 12px;
+    min-height: 33px;
+  }
+}

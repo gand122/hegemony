@@ -99,7 +99,7 @@ button:hover:enabled {
   height: 74px;
   display: flex;
   align-items: center;
-  gap: clamp(36px, 5vw, 84px);
+  gap: clamp(24px, 2.4vw, 44px);
 }
 .brand {
   display: inline-flex;
@@ -1343,11 +1343,11 @@ h1 {
     min-height: 77px;
   }
 }
-@media(max-width:1180px){
+@media(max-width:1390px){
 .top-inner .main-nav button{padding-inline:9px}
 .top-inner .local-indicator{display:none}
 }
-@media(min-width:691px) and (max-width:980px){
+@media(max-width:1180px){
 .top-inner .main-nav{min-width:0;overflow-x:auto}
 .top-inner .main-nav button{flex-shrink:0}
 }

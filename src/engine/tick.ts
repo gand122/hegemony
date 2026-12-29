@@ -3,6 +3,8 @@ import { elapsedDays, followingDay, monthIndex } from './calendar'
 import { ordered, schedule, type GameEvent } from './events'
 import type { WorldState } from './model'
 import { supplyDelivery } from './random'
+import { settlePolitics } from './politics/month'
+import { migrate } from './politics/links'
 import { settleEconomies } from './economy/month'
 
 function processEvent(world: WorldState, type: GameEvent['type']) {
@@ -17,6 +19,7 @@ function processEvent(world: WorldState, type: GameEvent['type']) {
     }
     case 'monthly-budget':
       settleEconomies(world, monthIndex(world.date))
+      settlePolitics(world, monthIndex(world.date))
       break
     case 'annual-population':
       for (const id of countryIds) {
@@ -25,6 +28,7 @@ function processEvent(world: WorldState, type: GameEvent['type']) {
         const target = Math.round((base.population * base.populationTargetPercent) / 100)
         state.population += Math.trunc((target - state.population) / 100)
       }
+      migrate(world)
   }
 }
 

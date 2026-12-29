@@ -1,9 +1,10 @@
-import { countries, countryIds, type CountryId } from '../data/countries'
-import { START_DATE, elapsedDays, type GameDate } from './calendar'
+import type { System } from '../data/politics'
+import { newPolitics } from './politics/scenario'
+import { countries, countryIds, startingDebt, type CountryId } from '../data/countries'
+import { START_DATE, elapsedDays, monthIndex, type GameDate } from './calendar'
 import { pendingEvents } from './events'
 import { RULESET, type CountryState, type WorldState } from './model'
 import { initialEconomy, initialRoutesForWorld } from './economy/scenario'
-import { monthIndex } from './calendar'
 import { newScience } from './science/model'
 import { newGovernment } from './government/model'
 import { initialSupplyRandom } from './random'
@@ -11,7 +12,9 @@ import { initialSupplyRandom } from './random'
 export function initialWorld(
   seed: string,
   player: CountryId,
-  date: GameDate = { ...START_DATE }
+  date: GameDate = { ...START_DATE },
+  system?: System,
+  legacy = false
 ): WorldState {
   const states = {} as Record<CountryId, CountryState>
   for (const id of countryIds) {
@@ -19,7 +22,13 @@ export function initialWorld(
     states[id] = {
       id,
       politics: { regime: c.regime, stability: c.stability },
-      economy: initialEconomy(id, c.population, c.initialTreasury, c.gdp),
+      economy: initialEconomy(
+        id,
+        c.population,
+        c.initialTreasury,
+        c.gdp,
+        legacy ? 0 : startingDebt(id)
+      ),
       population: c.population,
       resources: { energyReserve: c.energyReserve },
       technologyPotential: c.technologyPotential,
@@ -43,5 +52,7 @@ export function initialWorld(
     decisionSerial: 0,
     government: newGovernment(),
     science: newScience(),
+    politicalStartTurn: monthIndex(date),
+    domestic: newPolitics(player, monthIndex(date), system),
   }
 }

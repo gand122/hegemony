@@ -2,7 +2,7 @@ import { it, expect, describe } from 'vitest'
 import { execute, type GameCommand, type WorldState as World } from '../../src/engine/engine'
 import { encodeSave, decodeSave } from '../../src/engine/saves'
 import { elapsedDays, monthIndex } from '../../src/engine/calendar'
-import { countryIds, countries } from '../../src/data/countries'
+import { countryIds, previousCountryIds, countries } from '../../src/data/countries'
 import { strategies, strategyIds } from '../../src/data/strategies'
 import { goodIds } from '../../src/data/resources'
 import { forecast } from '../../src/engine/economy/forecast'
@@ -27,22 +27,33 @@ function shortage() {
 describe('Мандат и материальный баланс', () => {
   it('продолжает подлинный v4 в ручном режиме и сохраняет старые проводки', () => {
     const w = decodeSave(legacy)
-    const { government, ruleset, science, ...rest } = w
-    expect({ ...rest, ruleset: legacy.state.ruleset }).toEqual(legacy.state)
-    expect(ruleset).toBe('science-1')
+    const {
+      government,
+      ruleset,
+      science,
+      domestic,
+      politicalStartTurn,
+      countries: expanded,
+      ...rest
+    } = w
+    expect(politicalStartTurn).toBe(1)
+    expect(domestic.RUS.ruler).toBe('union')
+    const retained = Object.fromEntries(previousCountryIds.map((k) => [k, expanded[k]]))
+    expect({ ...rest, countries: retained, ruleset: legacy.state.ruleset }).toEqual(legacy.state)
+    expect(ruleset).toBe('politics-1')
     expect(science.RUS.queue).toEqual([])
     expect(government.economy.mode).toBe('manual')
     expect(own(next(w)).projects[0]?.stages).toBe(2)
     expect(decodeSave(encodeSave(w))).toEqual(w)
   })
-  it('проверяет все 16 исходных экономик и отказ по испорченной дате обучения', () => {
+  it('проверяет стартовые условия всех 22 экономик и отказ по испорченной дате обучения', () => {
     const w = start()
     for (const id of countryIds) {
       expect(w.countries[id].economy.gdp).toBe(countries[id].gdp)
       expect(w.countries[id].economy.treasury).toBe(countries[id].initialTreasury)
     }
     w.government.tutorial.start = 1000000
-    expect(() => decodeSave({ version: 6, state: w })).toThrow('INVALID_SAVE')
+    expect(() => decodeSave({ version: 7, state: w })).toThrow('INVALID_SAVE')
   })
   it('покупает только при дефиците и списывает за фактический ввоз в пределах поручения', () => {
     const w = act(shortage(), { type: 'delegate', mode: 'partial', limit: 120 })

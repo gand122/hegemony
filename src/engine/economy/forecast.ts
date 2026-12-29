@@ -11,7 +11,7 @@ import { clearTrade } from './trade'
 export function openMarkets(world: World, turn: number) {
   const periods = byKey(countryIds, (id) => {
     const c = world.countries[id]
-    const plan = planBudget(id, c.economy, world.seed, turn)
+    const plan = planBudget(id, c.economy, world.seed, turn, world.domestic[id])
     researchPlan(world, id, plan)
     const period = prepareCountry(c, plan)
     spendEquipment(world, id)

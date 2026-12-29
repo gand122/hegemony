@@ -17,7 +17,7 @@ function steps(s: WorldState, count: number, step = day) {
 
 describe('Суточное ядро', () => {
   it('каждое государство можно выбрать, его ключ единствен и совпадает с ID', () => {
-    expect(new Set(countryIds).size).toBe(16)
+    expect(new Set(countryIds).size).toBe(22)
     for (const id of countryIds) {
       const s = newGame('fixture-roster', id)
       expect(s.player).toBe(id)
@@ -130,7 +130,10 @@ describe('Суточное ядро', () => {
       (countries.JPN.population * countries.JPN.populationTargetPercent) / 100
     )
     const n = before.countries.JPN.population
-    expect(after.countries.JPN.population).toBe(n + Math.trunc((target - n) / 100))
+    expect(after.countries.JPN.population).toBe(
+      n + Math.trunc((target - n) / 100) + after.domestic.JPN.migration
+    )
+    expect(countryIds.reduce((total, id) => total + after.domestic[id].migration, 0)).toBe(0)
     expect(day(after).countries.JPN.population).toBe(after.countries.JPN.population)
     expect(after.events.every((e) => e.dueDay > elapsedDays(after.date))).toBe(true)
   })

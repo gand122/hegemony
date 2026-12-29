@@ -117,6 +117,12 @@ export const startingPrototype: Record<CountryId, Tech> = {
   CAN: 'smart-grid',
   MEX: 'bio',
   ZAF: 'materials',
+  TWN: 'computing',
+  IRN: 'materials',
+  ISR: 'networks',
+  SAU: 'smart-grid',
+  POL: 'materials',
+  UKR: 'bio',
 }
 export const initialControls: Partial<Record<CountryId, CountryId[]>> = {
   USA: ['RUS'],

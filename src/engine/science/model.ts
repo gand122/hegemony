@@ -8,7 +8,7 @@ export const educationSchema = z.int().min(0).max(80)
 export const stageSchema = z.int().min(0).max(4)
 const agreement = z.strictObject({ tech: techSchema, partner: countryId })
 const milestone = z.strictObject({ turn: amount, tech: techSchema, stage: stageSchema })
-const nation = z.strictObject({
+export const nation = z.strictObject({
   funding: fundingSchema,
   training: educationSchema,
   education: indexScore,
@@ -22,7 +22,7 @@ const nation = z.strictObject({
   ),
   joint: agreement.extend({ months: amount.max(5) }).nullable(),
   purchase: agreement.nullable(),
-  controls: z.array(countryId).max(15),
+  controls: z.array(countryId).max(21),
   last: z.strictObject({
     research: amount,
     training: amount,

@@ -63,7 +63,7 @@ export function prepareCountry(c: CountryState, plan: BudgetPlan) {
     addedValue: 0,
     publicValue: 0,
     readiness: (0.84 + 0.16 * industryCare) * (0.8 + e.infrastructure / 250),
-    freightLeft: Math.floor(r.cycles * (1 + e.infrastructure / 50) * (0.55 + 0.45 * roadCare)),
+    freightLeft: Math.floor(r.freightBase * (1 + e.infrastructure / 50) * (0.55 + 0.45 * roadCare)),
   }
 }
 export type Period = ReturnType<typeof prepareCountry>

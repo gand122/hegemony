@@ -1,4 +1,5 @@
 import './economy.css'
+import { inOffice } from '../../engine/politics/scenario'
 import { useState } from 'react'
 import {
   Activity,
@@ -67,8 +68,9 @@ export default function EconomyPage({
     l = t.ministry
   const props: EconomicProps = {
     world,
-    disabled: busy || !!error || !world.paused,
+    disabled: !inOffice(world) || busy || !!error || !world.paused,
     decide: async (cmd) => {
+      if (!inOffice(world) || busy || !!error || !world.paused) return false
       const ok = await dispatch({ ...cmd, serial: world.decisionSerial })
       setFeedback(ok ? t.eco.saved : '')
       if (ok && cmd.type === 'management') expand(cmd.level === 'expert')

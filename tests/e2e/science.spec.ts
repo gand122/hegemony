@@ -36,7 +36,7 @@ test('граф, условия, очередь и четыре стадии по
   await advance(page)
   await science(page)
   await expect(info).toContainText('Умные энергосети')
-  await expect(info).toContainText('188 млн')
+  await expect(info).toContainText('183 млн')
   await page
     .getByRole('navigation', { name: 'Научные программы' })
     .getByRole('button', { name: /Очередь/ })
@@ -59,7 +59,7 @@ test('лицензия, совместный проект, контроль эк
   await science(page)
   await button(page, 'Сравнение стран').click()
   await expect(page.getByRole('region', { name: 'Потенциал держав' }).getByRole('row')).toHaveCount(
-    17
+    23
   )
   await button(page, 'США').click()
   await button(page, 'Вычислительные системы').click()

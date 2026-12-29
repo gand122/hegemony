@@ -4,7 +4,22 @@ import type { Report } from '../model'
 import { outlay, revenue, type Budget, type Economy } from './model'
 import { bounded, references } from './scenario'
 
-export function planBudget(id: CountryId, e: Economy, seed: string, turn: number) {
+import type { Domestic } from '../politics/model'
+import { applyDomesticBudget } from '../politics/links'
+export function debtLimit(id: CountryId, e: Economy) {
+  return (e.bondBase ?? 0) + Math.floor(countries[id].gdp * 0.6)
+}
+export function debtService(e: Economy) {
+  const inherited = Math.min(e.debt, e.bondBase ?? 0)
+  return Math.ceil((inherited * 5 + (e.debt - inherited) * 30) / 10000)
+}
+export function planBudget(
+  id: CountryId,
+  e: Economy,
+  seed: string,
+  turn: number,
+  domestic: Domestic
+): BudgetPlan {
   const c = countries[id],
     r = references[id],
     p = e.policy
@@ -23,8 +38,8 @@ export function planBudget(id: CountryId, e: Economy, seed: string, turn: number
   const profits = Math.round((profitPool * p.businessTax) / 100)
   const dividends = Math.round((base - wageBase - profitBase) * (e.publicIndex / 10000) * price)
   const operating = Math.round((c.monthlyExpenses * p.spending) / 100)
-  const interest = Math.ceil(e.debt * 0.003)
-  const credit = Math.max(0, Math.floor(c.gdp * 0.6) - e.debt)
+  const interest = debtService(e)
+  const credit = Math.max(0, debtLimit(id, e) - e.debt)
   const available = e.treasury + wages + profits + dividends
   if (!Number.isSafeInteger(available) || !Number.isSafeInteger(available + credit))
     throw new RangeError('RESOURCE_OVERFLOW')
@@ -50,9 +65,16 @@ export function planBudget(id: CountryId, e: Economy, seed: string, turn: number
     openingCash: e.treasury,
     planned: operating + interest,
   }
-  return { b, industry, infrastructure, retained: Math.floor((profitPool - profits) * 0.1) }
+  const plan = { b, industry, infrastructure, retained: Math.floor((profitPool - profits) * 0.1) }
+  applyDomesticBudget(domestic, plan)
+  return plan
 }
-export type BudgetPlan = ReturnType<typeof planBudget>
+export interface BudgetPlan {
+  b: Budget
+  industry: number
+  infrastructure: number
+  retained: number
+}
 export function closeBudget(id: CountryId, e: Economy, plan: BudgetPlan, turn: number): Report {
   const b = plan.b,
     c = countries[id]

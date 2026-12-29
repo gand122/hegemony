@@ -14,7 +14,7 @@ test('перенос из 0.3.0 сохраняет стройку и не вкл
   await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
   await openSimulation(page)
   const { version, state } = await downloadSave(page)
-  expect(version).toBe(6)
+  expect(version).toBe(7)
   expect(state.government.economy.mode).toBe('manual')
   expect(state.countries.RUS.economy.projects[0]).toMatchObject({
     target: 'infrastructure',
@@ -49,7 +49,7 @@ test('часы работают между экранами, пауза и ск�
 }) => {
   await openSimulation(page)
   const date = page.getByTestId('game-date')
-  await expect(page.getByRole('combobox').locator('option')).toHaveCount(16)
+  await expect(page.getByRole('combobox').locator('option')).toHaveCount(22)
   await page.getByRole('combobox').selectOption('AUS')
   await expect(page.getByText('Конституционная монархия', { exact: true })).toBeVisible()
   await expect(page.getByText('Недельная поставка энергии')).toBeVisible()
@@ -89,8 +89,8 @@ test('скачанный JSON переносит весь снимок, неуд
   await step.click()
   await expect(date).toHaveText('02 января 2027')
   const exported = await downloadSave(page)
-  expect(exported.version).toBe(6)
-  expect(Object.keys(exported.state.countries)).toHaveLength(16)
+  expect(exported.version).toBe(7)
+  expect(Object.keys(exported.state.countries)).toHaveLength(22)
   await step.click()
   await expect(date).toHaveText('03 января 2027')
   await chooseFile(page, '{ broken')

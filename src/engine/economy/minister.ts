@@ -115,7 +115,7 @@ export function proposals(w: World, turn = monthIndex(w.date)) {
     e = w.countries[id].economy
   const target = strategies[m.strategy].target
   const cost = requirements(id, target, 'build').cash
-  const budget = planBudget(id, e, w.seed, turn + 1)
+  const budget = planBudget(id, e, w.seed, turn + 1, w.domestic[id])
   const envelope = target === 'infrastructure' ? budget.infrastructure : budget.industry
   const invest =
     authority(m, 'investment') !== 'disabled' &&
@@ -126,7 +126,7 @@ export function proposals(w: World, turn = monthIndex(w.date)) {
     !projectBlock(w, target, 'public', 'build') &&
     cost <= envelope &&
     e.treasury >= countries[id].monthlyExpenses * 2 &&
-    (m.strategy !== 'stability' || e.debt === 0)
+    (m.strategy !== 'stability' || e.debt <= (e.bondBase ?? 0))
   const tax =
     authority(m, 'strategic') === 'approval' &&
     !m.skip.includes('tax') &&

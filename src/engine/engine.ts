@@ -13,13 +13,15 @@ export function execute(previous: unknown, input: unknown): WorldState {
   if (!cmd.success) throw new GameError('INVALID_COMMAND')
   const command = cmd.data
   if (command.type === 'restore') return decodeSave(command.save)
-  if (command.type === 'start') return worldSchema.parse(initialWorld(command.seed, command.player))
+  if (command.type === 'start')
+    return worldSchema.parse(initialWorld(command.seed, command.player, undefined, command.system))
   if (previous == null) throw new GameError('NO_CAMPAIGN')
   // Zod возвращает отдельный снимок. Ошибка в любой фазе оставляет исходный мир целым.
   const parsed = worldSchema.safeParse(previous)
   if (!parsed.success) throw new GameError('INVALID_STATE')
   const world = parsed.data
   switch (command.type) {
+    case 'politics':
     case 'science':
     case 'lesson':
     case 'resolve':

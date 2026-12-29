@@ -31,10 +31,12 @@ const firstSystems = ['economy', 'diplomacy', 'politics', 'science'] as const
 export function Systems({
   all,
   finances,
+  politics,
   science,
 }: {
   all: () => void
   finances: () => void
+  politics: () => void
   science: () => void
 }) {
   return (
@@ -61,7 +63,7 @@ export function Systems({
                 <strong>{t.systems[id].name}</strong>
                 <small>{t.systems[id].short}</small>
               </span>
-              {id === 'economy' || id === 'science' ? (
+              {id !== 'diplomacy' ? (
                 <ArrowUpRight className="module-end" size={15} />
               ) : (
                 <LockKeyhole className="module-end" size={13} aria-label={t.unavailable}>
@@ -70,11 +72,11 @@ export function Systems({
               )}
             </>
           )
-          return id === 'economy' || id === 'science' ? (
+          return id !== 'diplomacy' ? (
             <button
               className="module-card available"
               key={id}
-              onClick={id === 'science' ? science : finances}
+              onClick={id === 'politics' ? politics : id === 'science' ? science : finances}
             >
               {content}
             </button>
@@ -102,7 +104,8 @@ export function SystemCatalog() {
   const active: Partial<Record<SystemId, string>> = {
     economy: t.eco.tabs.industry,
     science: t.science,
-    society: t.populationUpdate,
+    politics: t.politics,
+    society: t.domestic.tabs.society,
     resources: t.eco.tabs.market,
   }
   return (

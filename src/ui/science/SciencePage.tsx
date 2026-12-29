@@ -1,4 +1,5 @@
 import '../economy/economy.css'
+import { inOffice } from '../../engine/politics/scenario'
 import './science.css'
 import { useState } from 'react'
 import {
@@ -62,7 +63,7 @@ export default function SciencePage({ world, visit }: Pick<Props, 'world' | 'vis
     choose,
     open,
     visit,
-    disabled: busy || !world.paused || !!error,
+    disabled: !inOffice(world) || busy || !world.paused || !!error,
     send: (action) => dispatch({ type: 'science', serial: world.decisionSerial, action }),
   }
   const problem = active && obstruction(world, active)
@@ -242,7 +243,7 @@ function Funding({ world: w, send, disabled, visit }: Props) {
   const [funding, setFunding] = useState(s.funding),
     [training, setTraining] = useState(s.training)
   const draft = { ...s, funding, training }
-  const services = planBudget(id, e, w.seed, monthIndex(w.date) + 1).b.services
+  const services = planBudget(id, e, w.seed, monthIndex(w.date) + 1, w.domestic[id]).b.services
   const ceiling = limit(services, draft)
   const preview = fundingPlan(
     { ...w, science: { ...w.science, [id]: draft } },

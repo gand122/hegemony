@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { countries, countryIds, type CountryId } from '../../src/data/countries'
+import { debtLimit } from '../../src/engine/economy/budget'
+import { countries, previousCountryIds, countryIds, type CountryId } from '../../src/data/countries'
 import { pairs, sectors } from '../../src/data/industries'
 import { byKey, goodIds, goods, resourceCatalog } from '../../src/data/resources'
 import { monthIndex } from '../../src/engine/calendar'
@@ -94,7 +95,12 @@ describe('Ввод мощностей и ограничения производ
     w = next(policy(w, { industryShare: 0 }))
     expect(own(w).projects[0]?.status).toBe('budget')
     expect(own(w).budget?.industryWorks).toBe(0)
-    w = run(policy(w, { industryShare: 25 }), duration('metallurgy', 'modernize'))
+    w = run(policy(w, { industryShare: 25 }), duration('metallurgy', 'modernize') - 1)
+    // Изолируем дефицит перед последним этапом независимо от масштаба стартовой экономики.
+    const components = own(w).market.electronics
+    components.discarded += components.stock
+    components.stock = 0
+    w = next(w)
     expect(own(w).projects[0]).toMatchObject({
       stages: 2,
       status: 'materials',
@@ -151,13 +157,20 @@ describe('Ввод мощностей и ограничения производ
 })
 describe('Налоги, торговля и сохранения', () => {
   it('при длительном дефиците кредит исчерпывается; профицит сверх резерва возвращается плательщикам', () => {
-    // Контроль 0.3.0 без автоматического импорта.
+    // Изолируем кредитный предел от досрочной смены кабинета. Проверяем один
+    // период с почти исчерпанной линией и отдельный с полной казной.
     const manual = decide(start(), { type: 'delegate', mode: 'manual', limit: 500 })
-    const normal = own(run(manual, 120))
-    expect(normal.treasury).toBe(560000)
+    const limit = Math.max(countries.RUS.initialTreasury * 3, Math.round(countries.RUS.gdp / 4))
+    const solvent = structuredClone(manual)
+    own(solvent).treasury = limit
+    const normal = own(next(policy(solvent, { incomeTax: 35, businessTax: 32 })))
+    expect(normal.treasury).toBe(limit)
     expect(normal.budget!.refunds).toBeGreaterThan(0)
-    const stressed = own(run(policy(manual, { businessTax: 0, incomeTax: 0, spending: 150 }), 120))
-    expect(stressed.debt).toBe(Math.floor(countries.RUS.gdp * 0.6))
+    own(manual).treasury = 0
+    const debtCap = debtLimit('RUS', own(manual))
+    own(manual).debt = debtCap - 100
+    const stressed = own(run(policy(manual, { businessTax: 0, incomeTax: 0, spending: 150 }), 2))
+    expect(stressed.debt).toBe(debtCap)
     expect(stressed.budget!.borrowed).toBe(0)
     expect(stressed.treasury).toBe(0)
     expect(outlay(stressed.budget!)).toBeLessThan(stressed.budget!.planned)
@@ -173,7 +186,8 @@ describe('Налоги, торговля и сохранения', () => {
     const stressed = run(policy(w, { incomeTax: 0, businessTax: 0, spending: 150 }), 18)
     const b = own(stressed).budget!
     expect(own(stressed).debt).toBeGreaterThan(0)
-    expect(b.interest).toBe(Math.ceil(b.openingDebt * 0.003))
+    const inherited = own(stressed).bondBase!
+    expect(b.interest).toBe(Math.ceil((inherited * 5 + (b.openingDebt - inherited) * 30) / 10000))
     expect(b.borrowed).toBeGreaterThan(0)
     expect(own(stressed).treasury).toBe(0)
     const recovered = next(policy(stressed, { incomeTax: 48, businessTax: 45, spending: 50 }))
@@ -182,7 +196,7 @@ describe('Налоги, торговля и сохранения', () => {
     expect(recovered.reports.at(-1)?.repaid).toBe(own(recovered).budget!.repaid)
   })
   it('договор перемещает именно оплаченный товар, использует перевозки и поддерживает цепочку', () => {
-    const w = start('KOR')
+    const w = decide(start('KOR'), { type: 'delegate', mode: 'manual', limit: 0 })
     const off = decide(w, { type: 'endTrade', partner: 'CHN', good: 'rareEarths' })
     const active = decide(off, {
       type: 'signTrade',
@@ -195,7 +209,11 @@ describe('Налоги, торговля и сохранения', () => {
     const deal = after.routes.find((r) => r.buyer === 'KOR' && r.good === 'rareEarths')!
     expect(deal.shipped).toBe(20)
     expect(own(after).market.rareEarths.imports).toBe(20)
-    expect(after.countries.CHN.economy.market.rareEarths.exports).toBe(20)
+    const taiwan = after.routes.find(
+      (r) => r.buyer === 'TWN' && r.seller === 'CHN' && r.good === 'rareEarths'
+    )!
+    expect(taiwan.shipped).toBe(14)
+    expect(after.countries.CHN.economy.market.rareEarths.exports).toBe(20 + taiwan.shipped)
     expect(own(after).importBill).toBe(20 * deal.price)
     expect(own(after).market.freight.shipping).toBeGreaterThanOrEqual(3)
     const a = run(after, 11),
@@ -218,8 +236,12 @@ describe('Налоги, торговля и сохранения', () => {
     expect(own(w).projects).toHaveLength(0)
   })
   it('при отсутствии средств продавец не расходует товар на безвозмездную поставку', () => {
-    const w = start('USA'),
-      e = own(w),
+    let w = decide(start('USA'), { type: 'delegate', mode: 'manual', limit: 0 })
+    // Isolate the buyer. Same-month export receipts otherwise fund later imports.
+    for (const route of w.routes.filter((r) => r.seller === 'USA')) {
+      w = decide(w, { type: 'endTrade', partner: route.buyer, good: route.good })
+    }
+    const e = own(w),
       other = w.countries.BRA.economy
     other.openingFx = other.fx += e.fx
     e.openingFx = e.fx = 0
@@ -229,6 +251,9 @@ describe('Налоги, торговля и сохранения', () => {
       constraint: 'funds',
     })
     expect(own(a).importBill).toBe(0)
+    expect(
+      a.routes.filter((r) => r.buyer === 'USA').every((r) => !r.shipped && r.constraint === 'funds')
+    ).toBe(true)
   })
   it('продолжает подлинное сохранение v3 с его даты без повторного закрытия бюджета', () => {
     const m = decodeSave(prior)
@@ -237,13 +262,13 @@ describe('Налоги, торговля и сохранения', () => {
     expect(m.events).toEqual(prior.state.events)
     expect(m.reports).toEqual(prior.state.reports)
     expect(m.history).toEqual([])
-    for (const id of countryIds) {
+    for (const id of previousCountryIds) {
       expect(m.countries[id].economy.treasury).toBe(prior.state.countries[id].economy.treasury)
       expect(m.countries[id].population).toBe(prior.state.countries[id].population)
     }
     expect(next(m)).toEqual(next(restore(m)))
     expect(next(m).history.map((p) => p.turn)).toEqual([2])
-    expect(encodeSave(m).version).toBe(6)
+    expect(encodeSave(m).version).toBe(7)
   })
   it('отклоняет повреждённые балансы, валютные проводки и историю', () => {
     const w = next(start())
@@ -271,7 +296,7 @@ describe('Налоги, торговля и сохранения', () => {
   })
 })
 
-it('десять лет всех 16 экономик сохраняют сырьё, пределы роста, труд и непрерывность бюджета', () => {
+it('22 экономики за десять лет сохраняют сырьё, пределы роста, труд и непрерывность бюджета', () => {
   let w = decide(start(), { type: 'delegate', mode: 'manual', limit: 500 })
   const check = (ok: boolean, where: string) => {
     if (!ok) throw new Error(where)
@@ -309,7 +334,7 @@ it('десять лет всех 16 экономик сохраняют сырь
           e.debt === old.debt + b.borrowed - b.repaid,
         where + ' budget'
       )
-      check(e.treasury >= 0 && e.debt <= countries[id].gdp * 0.6, where + ' debt')
+      check(e.treasury >= 0 && e.debt <= debtLimit(id, e), where + ' debt')
       check(e.fx === old.fx + e.exportSales - e.importBill, where + ' FX')
       const input = byKey(goodIds, () => 0),
         output = byKey(goodIds, () => 0)

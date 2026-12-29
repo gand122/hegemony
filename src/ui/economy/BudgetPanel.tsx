@@ -3,7 +3,7 @@ import { Landmark, ReceiptText } from 'lucide-react'
 import { countries } from '../../data/countries'
 import { money, t } from '../../i18n'
 import { fundingPlan, limit } from '../../engine/science/rules'
-import { planBudget } from '../../engine/economy/budget'
+import { planBudget, debtLimit } from '../../engine/economy/budget'
 import { monthIndex } from '../../engine/calendar'
 import { outlay, policySchema, revenue, type Policy } from '../../engine/economy/model'
 import { Ledger, Panel, PeriodNote, type EconomicProps } from './shared'
@@ -22,7 +22,13 @@ export function BudgetPanel({
   const teaching = world.government.tutorial.step === 'budget'
   const valid = policySchema.safeParse(draft).success
   const estimate = valid
-    ? planBudget(world.player, { ...e, policy: draft }, world.seed, monthIndex(world.date) + 1)
+    ? planBudget(
+        world.player,
+        { ...e, policy: draft },
+        world.seed,
+        monthIndex(world.date) + 1,
+        world.domestic[world.player]
+      )
     : null
   const s = world.science[world.player]
   const allocation = estimate
@@ -92,6 +98,8 @@ export function BudgetPanel({
                       [l.income, money(revenue(estimate.b))],
                       [l.services, money(estimate.b.services - science)],
                       [l.research, money(science)],
+                      [l.benefits, money(estimate.b.benefits ?? 0)],
+                      [l.reserve, money(estimate.b.reserve ?? 0)],
                       [l.tabs.industry, money(estimate.industry)],
                       [l.infrastructure, money(estimate.infrastructure)],
                     ]}
@@ -125,7 +133,7 @@ export function BudgetPanel({
           rows={[
             [l.metrics.treasury, money(e.treasury)],
             [l.metrics.debt, money(e.debt)],
-            [l.debtLimit, money(Math.floor(base.gdp * 0.6))],
+            [l.debtLimit, money(debtLimit(world.player, e))],
           ]}
         />
         {b ? (
@@ -147,6 +155,8 @@ export function BudgetPanel({
                 [
                   'services',
                   'research',
+                  'benefits',
+                  'reserve',
                   'industryUpkeep',
                   'infrastructureUpkeep',
                   'industryWorks',

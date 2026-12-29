@@ -101,6 +101,8 @@ export const budgetSchema = z.strictObject({
   dividends: amount,
   services: amount,
   research: amount.optional(),
+  benefits: amount.optional(),
+  reserve: amount.optional(),
   interest: amount,
   industryUpkeep: amount,
   infrastructureUpkeep: amount,
@@ -121,6 +123,8 @@ export function outlay(b: Budget) {
   return (
     b.services +
     (b.research ?? 0) +
+    (b.benefits ?? 0) +
+    (b.reserve ?? 0) +
     b.interest +
     b.industryUpkeep +
     b.infrastructureUpkeep +
@@ -134,6 +138,7 @@ export const economicSchema = z
     treasury: amount,
     gdp: amount,
     debt: amount,
+    bondBase: amount.optional(),
     fx: amount,
     openingFx: amount,
     importBill: amount,
