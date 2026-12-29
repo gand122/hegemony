@@ -139,6 +139,8 @@ test('мобильный выбор страны по сложности, ист
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
   await click(page, 'Представить программу')
+  // Пока Worker считает ход, кнопка уже заблокирована. Дата появится после записи в IndexedDB.
+  await expect(page.getByText('Следующая программа · Апрель 2027', { exact: true })).toBeVisible()
   await expect(button(page, 'Представить программу')).toBeDisabled()
   await page.reload()
   await click(page, 'Политика')
