@@ -22,7 +22,7 @@ test('локальный запуск, расчёт в Worker, журнал и �
   await advance(page)
   await expect(date(page)).toHaveText('01 февраля 2027')
   await expect(page.getByRole('region', { name: 'Досье государства' })).toContainText(
-    '187,51 млрд $'
+    '186,82 млрд $'
   )
   await page.reload()
   await expect(date(page)).toHaveText('01 февраля 2027')
@@ -31,6 +31,7 @@ test('локальный запуск, расчёт в Worker, журнал и �
   await expect(page.getByText('Завершён месяц · Январь 2027')).toBeVisible()
   await page.getByRole('button', { name: 'Обзор', exact: true }).click()
   await page.getByRole('button', { name: /Экономика Бюджет/ }).click()
+  await page.getByRole('button', { name: 'Подробное управление' }).click()
   await page.getByRole('button', { name: 'Бюджет', exact: true }).click()
   await page.getByRole('button', { name: 'Движение казны' }).click()
   await expect(page.getByRole('dialog')).toContainText('24,21 млрд $')
@@ -56,7 +57,7 @@ test('атлас, выбор страны и справочник систем',
   )
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Все системы' }).click()
-  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(6)
+  await expect(page.getByRole('dialog').getByText('Недоступно', { exact: true })).toHaveCount(4)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Государства', exact: true }).click()
   await page.getByRole('textbox', { name: 'Найти государство' }).fill('Берлин')

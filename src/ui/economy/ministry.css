@@ -1,0 +1,401 @@
+/* Поручения и аналитика используют общую палитру командного центра. */
+.command-brief,
+.guide-offer,
+.guide-active,
+.brief-tools,
+.brief-tools button,
+.brief-link,
+.ministry-actions,
+.subtabs,
+.mandate-card h3,
+.wiki-link,
+.national-stats dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.command-brief,
+.guide-active {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: linear-gradient(100deg, #232c24, var(--surface) 68%);
+  padding: 14px 18px;
+  font-size: 13px;
+}
+.command-brief > svg,
+.guide-offer svg,
+.brief-link,
+.brief-tools button:hover,
+.ministry-actions .text-btn {
+  color: var(--gold);
+}
+.command-brief span {
+  display: grid;
+  gap: 3px;
+  margin-right: 10px;
+}
+.command-brief small,
+.minister-log small,
+.decision small {
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.command-brief strong,
+.guide-active strong {
+  font-weight: 550;
+}
+.brief-tools {
+  margin-left: auto;
+  gap: 18px;
+}
+.brief-tools button,
+.wiki-link {
+  color: var(--muted);
+  gap: 7px;
+  font-size: 12px;
+}
+.brief-link {
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 550;
+  text-align: left;
+}
+.guide-offer {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0 17px;
+  flex-wrap: wrap;
+}
+.guide-offer .brief-link {
+  font-size: 12px;
+}
+.guide-active {
+  margin: 12px 0 20px;
+  justify-content: space-between;
+  border-left: 3px solid var(--gold);
+  line-height: 1.55;
+  gap: 22px;
+}
+.guide-active strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 15px;
+}
+.guide-active > div > p:last-child {
+  color: #c1cabd;
+  max-width: 85ch;
+}
+.ministry-actions {
+  flex-wrap: wrap;
+}
+.guide-active .ministry-actions {
+  flex-shrink: 0;
+}
+.ministry-tabs .wiki-link {
+  margin-left: auto;
+}
+.subtabs {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.subtabs button {
+  font-size: 12px;
+}
+.ministry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.national-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 17px 0;
+}
+.national-stats > div {
+  padding: 0 16px;
+  border-left: 1px solid var(--line);
+}
+.national-stats > div:first-child {
+  border: 0;
+}
+.national-stats dt {
+  color: var(--muted);
+  font-size: 12px;
+  gap: 5px;
+}
+.national-stats dd {
+  margin-top: 7px;
+  font-size: clamp(18px, 1.55vw, 26px);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.national-stats > div:first-child dd {
+  color: var(--gold);
+}
+.help-topic {
+  display: inline-flex;
+  vertical-align: middle;
+  color: var(--muted);
+  padding: 4px;
+}
+.help-topic:hover,
+.wiki-link:hover {
+  color: var(--gold);
+}
+.mandate-card,
+.decision,
+.cause-note,
+.strategy-benefit,
+.strategy-risk,
+.wiki-content {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mandate-card h3,
+.decision h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 580;
+}
+.mandate-card p,
+.decision p,
+.cause-note p,
+.strategy-risk,
+.wiki-content p {
+  color: #b4beb2;
+  margin-bottom: 10px;
+}
+.strategy-benefit {
+  margin-bottom: 6px;
+}
+.strategy-risk {
+  border-left: 2px solid #b68b49;
+  padding-left: 10px;
+}
+.cause-note,
+.mandate-card + .mandate-card,
+.decision + .decision {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.cause-note {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 14px;
+  padding: 0 0 4px;
+}
+.cause-note span {
+  color: var(--gold);
+}
+.decision small {
+  display: block;
+  font-size: 11px;
+  margin: 0 0 10px;
+}
+.decision {
+  margin-bottom: 12px;
+}
+.decision .ministry-actions {
+  margin-top: 12px;
+}
+.minister-log {
+  max-height: 360px;
+  overflow: auto;
+}
+.active-mandate {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.review-result {
+  font-size: 13px;
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+.review-result span {
+  color: var(--gold);
+}
+.review-result small {
+  color: var(--muted);
+}
+.strategy-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.strategy-options,
+.wiki-grid nav {
+  display: grid;
+  gap: 4px;
+}
+.strategy-options button,
+.wiki-grid nav button {
+  border: 1px solid transparent;
+  text-align: left;
+  border-radius: 4px;
+  padding: 12px;
+  color: #c5cec1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.strategy-options button:hover,
+.wiki-grid nav button:hover {
+  background: #242d26;
+}
+.strategy-options button[aria-pressed='true'],
+.wiki-grid nav button[aria-current='true'] {
+  border-color: #685536;
+  background: #353326;
+  color: var(--gold);
+}
+.strategy-options small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.wiki-content {
+  padding: 20px;
+  min-height: 480px;
+}
+.wiki-search,
+.wiki-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+.wiki-search {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin-bottom: 16px;
+}
+.wiki-search > * {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+.wiki-grid nav {
+  max-height: 430px;
+  overflow-y: auto;
+}
+.wiki-grid nav button {
+  padding: 7px 10px;
+}
+.wiki-grid h3 {
+  margin: 6px 0 13px;
+  font-size: 20px;
+}
+@media (max-width: 1160px) {
+  .national-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 15px;
+  }
+  .national-stats > div:nth-child(4) {
+    border: 0;
+  }
+  .command-brief,
+  .guide-active {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 820px) {
+  .ministry-grid,
+  .wiki-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brief-tools {
+    margin-left: 0;
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .guide-active .ministry-actions {
+    flex-shrink: 1;
+  }
+  .wiki-grid nav {
+    max-height: 132px;
+  }
+  .ministry-tabs .wiki-link {
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .ministry-grid .authority-fields,
+  .strategy-grid .econ-ledger > div {
+    grid-template-columns: 1fr;
+  }
+  .strategy-grid .econ-ledger > div {
+    display: grid;
+    gap: 4px;
+  }
+  .strategy-grid .econ-ledger dd {
+    text-align: left;
+  }
+
+  .national-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .national-stats > div:nth-child(4) {
+    border-left: 1px solid var(--line);
+  }
+  .national-stats > div:nth-child(odd) {
+    border: 0;
+  }
+  .national-stats > div {
+    padding: 0 10px;
+  }
+  .national-stats dt {
+    font-size: 11px;
+    gap: 2px;
+  }
+  .command-brief {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 12px;
+  }
+  .command-brief .brief-link {
+    grid-column: 2;
+  }
+  .brief-tools {
+    grid-column: 1/-1;
+  }
+  .guide-active,
+  .guide-offer {
+    gap: 8px;
+  }
+  .wiki-search {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .wiki-content {
+    padding: 14px;
+  }
+  .ministry-tabs button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .strategy-options button {
+    padding: 8px;
+  }
+}

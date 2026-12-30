@@ -107,6 +107,9 @@ export function Simulation({ world, onImported }: { world: WorldState; onImporte
           <dl className="detail-list">
             {[
               [t.regime, t.regimes[c.politics.regime]],
+              [t.domestic.system, t.domestic.systems[world.domestic[id].system]],
+              [t.domestic.ruler, t.domestic.party[world.domestic[id].ruler]],
+              [t.domestic.trust, world.domestic[id].trust + ' / 100'],
               [t.stability, c.politics.stability + ' / 100'],
               [t.gdp, money(c.economy.gdp)],
               [t.treasury, money(c.economy.treasury)],

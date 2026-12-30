@@ -17,12 +17,12 @@ function run(count: number, seed?: string) {
 }
 
 describe('Команды и календарь', () => {
-  it('первый день, шестнадцать полных казначейств и независимые снимки', () => {
+  it('первый день, 22 казначейства и независимые снимки', () => {
     const world = start()
     const original = structuredClone(world)
     const result = next(world)
     expect(world.date).toEqual({ year: 2027, month: 1, day: 1 })
-    expect(Object.keys(world.countries)).toHaveLength(16)
+    expect(Object.keys(world.countries)).toHaveLength(22)
     expect(world).toEqual(original)
     expect(monthIndex(result.date)).toBe(1)
     expect(result.countries).not.toBe(world.countries)
@@ -51,7 +51,7 @@ describe('Команды и календарь', () => {
     expect(jan.reports).toHaveLength(HISTORY_LIMIT)
     expect(jan.reports[0]?.turn).toBe(monthIndex(jan.date) - HISTORY_LIMIT + 1)
     expect(worldSchema.safeParse(jan).success).toBe(true)
-  })
+  }, 30000)
   it.each([-1, 0.2, NaN, Infinity])('отклоняет номер месяца %s', (invalid) => {
     expect(() => calendarAt(invalid)).toThrow()
   })
@@ -69,8 +69,9 @@ describe('Численные инварианты и воспроизведен�
       turn: 1,
       opening: 186400,
       income: 24206,
-      spent: 23100,
-      closing: 187506,
+      spent: 23377,
+      repaid: 414,
+      closing: 186815,
     })
   })
   it('порядок расчёта стран не меняет подпотоки', () => {

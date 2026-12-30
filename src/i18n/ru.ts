@@ -1,10 +1,18 @@
 import type { FailureCode } from '../engine/errors'
 import type { CountryId } from '../data/countries'
 
+import { politicsRu } from './politics-ru'
+import { scienceRu } from './science-ru'
+import { ministryRu } from './ministry-ru'
 import { economyRu } from './economy-ru'
 
 export const ru = {
+  domestic: politicsRu,
+  politics: 'Политика',
   eco: economyRu,
+  science: 'Наука',
+  research: scienceRu,
+  ministry: ministryRu,
   economy: 'Экономика',
   locale: 'ru-RU',
   overview: 'Обзор',
@@ -33,13 +41,15 @@ export const ru = {
   populationUpdate: 'Пересчёт населения',
   techPotential: 'Технологический потенциал',
   militaryPotential: 'Военный потенциал',
-  regime: 'Политический режим',
+  regime: 'Форма правления',
   regimes: {
     presidential: 'Президентская республика',
     'semi-presidential': 'Смешанная республика',
     parliamentary: 'Парламентская республика',
     'constitutional-monarchy': 'Конституционная монархия',
     'single-party': 'Однопартийная республика',
+    'religious-republic': 'Исламская республика',
+    'absolute-monarchy': 'Абсолютная монархия',
   },
   saveFile: 'Файл сохранения',
   exportJson: 'Скачать JSON',
@@ -272,6 +282,37 @@ export const ru = {
       region: 'Северная Америка',
       government: 'Федеративная республика',
     },
+    TWN: {
+      name: 'Тайвань',
+      capital: 'Тайбэй',
+      region: 'Восточная Азия',
+      government: 'Отдельная экономика сценария',
+    },
+    IRN: {
+      name: 'Иран',
+      capital: 'Тегеран',
+      region: 'Западная Азия',
+      government: 'Унитарная республика',
+    },
+    ISR: {
+      name: 'Израиль',
+      capital: 'Иерусалим',
+      region: 'Западная Азия',
+      government: 'Унитарная республика',
+    },
+    SAU: {
+      name: 'Саудовская Аравия',
+      capital: 'Эр-Рияд',
+      region: 'Западная Азия',
+      government: 'Унитарная монархия',
+    },
+    POL: {
+      name: 'Польша',
+      capital: 'Варшава',
+      region: 'Европа',
+      government: 'Унитарная республика',
+    },
+    UKR: { name: 'Украина', capital: 'Киев', region: 'Европа', government: 'Унитарная республика' },
     ZAF: { name: 'ЮАР', capital: 'Претория', region: 'Южная Африка', government: 'Республика' },
   } satisfies Record<
     CountryId,
@@ -281,8 +322,7 @@ export const ru = {
     economy: {
       name: 'Экономика',
       short: 'Бюджет и промышленность',
-      detail:
-        'Налоги, бюджет и долг, строительство, мощности, товарные рынки и двусторонняя торговля.',
+      detail: 'Министр экономики, стратегии, бюджет, отрасли, ресурсы и двусторонняя торговля.',
     },
     diplomacy: {
       name: 'Дипломатия',
@@ -313,7 +353,7 @@ export const ru = {
       name: 'Общество',
       short: 'Демография и миграция',
       detail:
-        'Численность населения пересчитывается ежегодно. Социальные группы, миграция и уровень жизни запланированы.',
+        'В разделе политики доступны интересы и позиции групп, миграция и влияние элит. Уровень жизни учитывается в экономике.',
     },
     resources: {
       name: 'Ресурсы',

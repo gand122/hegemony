@@ -1,0 +1,401 @@
+.politics-page {
+  --party-union: #e9b55f;
+  --party-labour: #de8978;
+  --party-market: #7cb2df;
+  --party-rights: #be9cdd;
+  --party-national: #86bea2;
+  --pol-good: #92d2aa;
+  --pol-bad: #f29c86;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.politics-page .plus {
+  color: var(--pol-good);
+}
+.politics-page .minus {
+  color: var(--pol-bad);
+}
+.politics-page .econ-body > p,
+.pol-disclaimer,
+.pol-reason small,
+.pol-split small,
+.pol-factions small,
+.pol-action small,
+.pol-options small,
+.pol-events p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pol-banner,
+.pol-banner > div,
+.pol-agenda > div,
+.pol-action,
+.pol-buttons,
+.pol-kicker,
+.pol-warning,
+.pol-forecast,
+.pol-reason,
+.pol-options button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pol-banner,
+.pol-agenda > div,
+.pol-reason,
+.pol-options button,
+.pol-forecast {
+  justify-content: space-between;
+}
+.pol-banner {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pol-banner strong,
+.pol-banner > div:first-child b {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 550;
+}
+.pol-banner small {
+  font: 11px var(--mono);
+}
+.pol-agenda,
+.pol-warning,
+.pol-outcome {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 14px 18px;
+  font-size: 12px;
+}
+.pol-agenda > div > div:first-of-type,
+.pol-warning > div {
+  flex: 1 0 230px;
+  max-width: 100%;
+}
+.pol-agenda > div + div {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pol-agenda svg,
+.pol-kicker,
+.pol-outcome strong {
+  color: var(--gold);
+}
+.pol-warning {
+  border-color: #5c413a;
+  background: #382925;
+}
+.pol-warning b,
+.pol-warning svg {
+  color: var(--pol-bad);
+}
+.pol-lead {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.pol-change {
+  font: 13px var(--mono);
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.pol-bar {
+  display: block;
+  position: relative;
+  background: #333c34;
+  border-radius: 4px;
+  height: 5px;
+  width: 100%;
+}
+.pol-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.pol-bar i {
+  position: absolute;
+  background: var(--text);
+  width: 2px;
+  height: 15px;
+  top: -5px;
+}
+.politics-page .econ-kpis .pol-date {
+  font-size: clamp(16px, 1.66vw, 26px);
+}
+.politics-page .econ-kpis .pol-bar {
+  margin-top: 13px;
+}
+.pol-chamber {
+  display: grid;
+  grid-template-columns: 1.3fr minmax(210px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0 16px;
+}
+.pol-chamber svg {
+  width: 100%;
+  max-width: 430px;
+  justify-self: center;
+}
+.pol-factions button {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: auto 1fr auto;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  line-height: 1.4;
+  border-radius: 5px;
+  font-weight: 520;
+}
+.pol-factions b {
+  font: 15px var(--mono);
+}
+.pol-factions i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.pol-factions small,
+.pol-reason small,
+.pol-split small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+}
+.pol-factions button:hover,
+.pol-options button:hover:not(:disabled),
+.politics-page .econ-tabs button:hover {
+  background: #242d26;
+  color: var(--text);
+}
+.pol-factions button[aria-pressed='true'],
+.pol-options button[aria-pressed='true'] {
+  background: #373628;
+  color: var(--gold);
+}
+.pol-split {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  text-align: center;
+  gap: 6px;
+  padding: 15px 0;
+}
+.pol-split strong {
+  font: 21px var(--mono);
+}
+.pol-split > div + div {
+  border-left: 1px solid var(--line);
+}
+.pol-tip {
+  padding: 21px 23px;
+  border: 1px solid #554b34;
+  border-radius: 6px;
+  background: linear-gradient(115deg, #2c291f, #1d211c);
+}
+.pol-tip p {
+  font-size: 15px;
+  margin: 10px 0 16px;
+}
+.pol-kicker {
+  font: 12px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  gap: 7px;
+}
+.pol-trend {
+  margin-bottom: 10px;
+}
+.pol-trend svg {
+  width: 100%;
+  height: 78px;
+  background: linear-gradient(0deg, #e7b46309, transparent);
+}
+.pol-trend figcaption {
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+.pol-reason,
+.pol-events li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pol-reason:first-child,
+.pol-events li:first-child {
+  padding-top: 0;
+}
+.pol-events li {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 10px;
+}
+.pol-events li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.pol-events time {
+  color: var(--muted);
+  font: 12px/1.6 var(--mono);
+}
+.pol-events strong,
+.pol-outcome strong {
+  font-weight: 550;
+}
+.pol-reforms {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 18px;
+  align-items: start;
+}
+.pol-options {
+  display: grid;
+  gap: 4px;
+}
+.pol-options button {
+  padding: 9px 12px;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  text-align: left;
+  gap: 5px;
+}
+.pol-options button[aria-pressed='true'] {
+  box-shadow: inset 2px 0 var(--gold);
+}
+.pol-options button:disabled[aria-pressed='true'] {
+  opacity: 1;
+}
+.pol-forecast {
+  margin: 18px 0 10px;
+  font-size: 13px;
+}
+.pol-forecast b {
+  font: 22px var(--mono);
+  padding-left: 6px;
+}
+.pol-action,
+.pol-buttons,
+.pol-options,
+.politics-page .econ-body > .text-btn {
+  margin-top: 15px;
+}
+.pol-action small {
+  flex: 1 0 112px;
+}
+.pol-agenda .pol-action {
+  margin: 0;
+}
+.politics-page .econ-body .econ-ledger dd {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+.politics-page button.primary,
+.politics-page button.secondary {
+  white-space: normal;
+  height: auto;
+  min-height: 39px;
+  padding: 10px 14px;
+}
+.pol-reforms .pol-lead,
+.pol-reforms .pol-options {
+  scroll-margin-block-start: 68px;
+}
+.pol-reforms .pol-change-project {
+  margin-right: 20px;
+}
+@media (min-width: 851px) {
+  .pol-reforms .pol-change-project {
+    display: none;
+  }
+  .pol-reforms > .panel:last-child {
+    position: sticky;
+    top: 15px;
+  }
+}
+@media (max-width: 1110px) and (min-width: 851px), (max-width: 630px) {
+  .pol-chamber {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pol-chamber svg {
+    max-width: 315px;
+  }
+  .pol-factions button {
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 850px) {
+  .pol-reforms {
+    grid-template-columns: 1fr;
+  }
+  .pol-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pol-options h3 {
+    grid-column: 1/-1;
+  }
+  .pol-reforms .econ-body .pol-options button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .politics-page .econ-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pol-banner {
+    gap: 7px;
+  }
+  .pol-banner > div {
+    gap: 7px;
+  }
+  .pol-action {
+    gap: 8px;
+  }
+  .pol-events li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .pol-action small {
+    font-size: 11px;
+  }
+  .pol-split strong {
+    font-size: 17px;
+  }
+  .pol-reason small,
+  .pol-split small {
+    font-size: 10px;
+  }
+  .pol-tip {
+    padding: 16px;
+  }
+  .pol-tip p {
+    font-size: 14px;
+  }
+  .politics-page .econ-tabs {
+    gap: 3px 1px;
+  }
+  .politics-page .econ-tabs button {
+    font-size: 12px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .politics-page .econ-kpis > div {
+    padding: 13px;
+  }
+  .politics-page .econ-kpis dt {
+    font-size: 11px;
+  }
+  .politics-page .econ-body .econ-ledger dd {
+    max-width: 57%;
+  }
+}

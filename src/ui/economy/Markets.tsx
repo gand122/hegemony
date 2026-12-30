@@ -5,8 +5,8 @@ import { money, number, t } from '../../i18n'
 import type { World } from '../../engine/model'
 import { Ledger, Panel, PeriodNote } from './shared'
 
-export function Markets({ world }: { world: World }) {
-  const [chosen, setChosen] = useState<Good>('electricity')
+export function Markets({ world, initial }: { world: World; initial: Good | undefined }) {
+  const [chosen, setChosen] = useState<Good>(initial ?? 'electricity')
   const c = world.countries[world.player],
     e = c.economy,
     l = t.eco
@@ -72,7 +72,21 @@ export function Markets({ world }: { world: World }) {
               [l.produced, number(m.produced)],
               [l.imports, number(m.imports)],
               [l.industrialUse, number(m.industrial)],
-              [l.buildingUse, number(m.building)],
+              [
+                l.buildingUse,
+                number(
+                  m.building -
+                    (chosen === 'equipment' ? world.science[world.player].last.equipment : 0)
+                ),
+              ],
+              ...(chosen === 'equipment'
+                ? [
+                    [l.scienceUse, number(world.science[world.player].last.equipment)] as [
+                      string,
+                      string,
+                    ],
+                  ]
+                : []),
               [l.shippingUse, number(m.shipping)],
               [l.consumed, number(m.consumed)],
               [l.exports, number(m.exports)],

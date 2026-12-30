@@ -2,18 +2,29 @@ import { useState, type FormEvent } from 'react'
 import { ArrowRight, HardDrive, Plus } from 'lucide-react'
 import { countryIds, type CountryId } from '../data/countries'
 import type { World } from '../engine/model'
+import { starts, systems } from '../data/politics'
+import { Opening } from './politics/Opening'
 import { SAVE_VERSION } from '../engine/saves'
 import { useSession } from '../app/store'
 import { t } from '../i18n'
 
-export function Settings({ world, done }: { world: World; done: (id: CountryId) => void }) {
-  const [creating, setCreating] = useState(false)
+export function Settings({
+  world,
+  done,
+  initialPlayer,
+}: {
+  world: World
+  done: (id: CountryId) => void
+  initialPlayer: CountryId | undefined
+}) {
+  const [creating, setCreating] = useState(!!initialPlayer)
   const [seed, setSeed] = useState(world.seed)
-  const [player, setPlayer] = useState(world.player)
+  const [player, setPlayer] = useState(initialPlayer ?? world.player)
+  const [system, setSystem] = useState(starts[player].system)
   const { dispatch, busy, error } = useSession()
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (await dispatch({ type: 'start', player, seed })) done(player)
+    if (await dispatch({ type: 'start', player, seed, system })) done(player)
   }
   return (
     <div className="dialog-content">
@@ -24,9 +35,11 @@ export function Settings({ world, done }: { world: World; done: (id: CountryId) 
             {t.playerCountry}
             <select
               value={player}
-              onChange={(e) =>
-                setPlayer(countryIds.find((id) => id === e.target.value) ?? world.player)
-              }
+              onChange={(e) => {
+                const id = countryIds.find((id) => id === e.target.value) ?? world.player
+                setPlayer(id)
+                setSystem(starts[id].system)
+              }}
             >
               {countryIds.map((id) => (
                 <option key={id} value={id}>
@@ -35,6 +48,25 @@ export function Settings({ world, done }: { world: World; done: (id: CountryId) 
               ))}
             </select>
           </label>
+          <label>
+            {t.domestic.system}
+            <select
+              value={system}
+              onChange={(e) =>
+                setSystem(systems.find((k) => k === e.target.value) ?? starts[player].system)
+              }
+            >
+              {systems.map((k) => (
+                <option key={k} value={k}>
+                  {t.domestic.systems[k]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className="form-hint">
+            {t.domestic.systemInfo} {t.domestic.systemNotes[system]}
+          </p>
+          <Opening id={player} system={system} />
           <label>
             {t.seed}
             <input
@@ -65,6 +97,10 @@ export function Settings({ world, done }: { world: World; done: (id: CountryId) 
             <div>
               <dt>{t.playerCountry}</dt>
               <dd>{t.countries[world.player].name}</dd>
+            </div>
+            <div>
+              <dt>{t.domestic.system}</dt>
+              <dd>{t.domestic.systems[world.domestic[world.player].system]}</dd>
             </div>
             <div>
               <dt>{t.seed}</dt>

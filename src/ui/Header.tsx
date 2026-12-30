@@ -1,7 +1,23 @@
-import { BookOpen, Flag, Gauge, Landmark, LayoutDashboard, Settings2 } from 'lucide-react'
+import {
+  BookOpen,
+  Flag,
+  Gauge,
+  Vote,
+  Microscope,
+  Landmark,
+  LayoutDashboard,
+  Settings2,
+} from 'lucide-react'
 import { t } from '../i18n'
 
-export type Page = 'overview' | 'economy' | 'directory' | 'journal' | 'simulation'
+export type Page =
+  | 'overview'
+  | 'economy'
+  | 'politics'
+  | 'science'
+  | 'directory'
+  | 'journal'
+  | 'simulation'
 export function Header({
   page,
   navigate,
@@ -16,6 +32,8 @@ export function Header({
   const items = [
     { id: 'overview', icon: LayoutDashboard },
     { id: 'economy', icon: Landmark },
+    { id: 'politics', icon: Vote },
+    { id: 'science', icon: Microscope },
     { id: 'directory', icon: Flag },
     { id: 'journal', icon: BookOpen },
     { id: 'simulation', icon: Gauge },

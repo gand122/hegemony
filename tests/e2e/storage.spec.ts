@@ -24,7 +24,24 @@ async function slotVersion(page: Page, fixture: 'read' | 'legacy' | 'future') {
                   ruleset: 'foundation-1',
                   seed,
                   player,
-                  reports,
+                  // В v1 нет отдельных полей займов и погашения долга.
+                  reports: reports.map(
+                    (r: {
+                      turn: number
+                      opening: number
+                      income: number
+                      spent: number
+                      closing: number
+                      borrowed?: number
+                      repaid?: number
+                    }) => ({
+                      turn: r.turn,
+                      opening: r.opening,
+                      income: r.income + (r.borrowed ?? 0),
+                      spent: r.spent + (r.repaid ?? 0),
+                      closing: r.closing,
+                    })
+                  ),
                   treasury: Object.fromEntries(
                     ids.map((id) => [id, countries[id].economy.treasury])
                   ),
@@ -62,7 +79,7 @@ test('миграция активного слота исполняется пр
   await slotVersion(page, 'legacy')
   await page.reload()
   await expect(page.getByTestId('game-date')).toHaveText('01 февраля 2027')
-  expect(await slotVersion(page, 'read')).toBe(4)
+  expect(await slotVersion(page, 'read')).toBe(7)
   await next.click()
   await expect(page.getByTestId('game-date')).toHaveText('01 марта 2027')
 })

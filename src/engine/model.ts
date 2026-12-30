@@ -1,12 +1,17 @@
 import { z } from 'zod'
-import { amount, countryId, countryIds, indexScore, regimeSchema } from '../data/countries'
+import { amount, countryId, previousCountryIds, indexScore, regimeSchema } from '../data/countries'
 import { gameDateSchema, monthIndex } from './calendar'
 import { eventSchema, pendingEvents } from './events'
 import { rngSchema } from './random'
 import { economicSchema, historySchema, routeSchema } from './economy/model'
 import { economicIntegrity } from './economy/validation'
 
-export const RULESET = 'economy-1' as const
+import { governmentSchema } from './government/model'
+import { domesticSchema } from './politics/model'
+import { politicalIntegrity } from './politics/validation'
+import { scienceSchema, nation } from './science/model'
+import { scienceIntegrity } from './science/rules'
+export const RULESET = 'politics-1' as const
 export const HISTORY_LIMIT = 24
 export const seedSchema = z.string().trim().min(1).max(96)
 export const speedSchema = z.union([z.literal(1), z.literal(2), z.literal(4)])
@@ -62,34 +67,57 @@ const dailyFields = {
   rng: rngSchema,
   events: z.array(eventSchema).length(3),
 }
+const previousId = z.enum(previousCountryIds)
 const oldWorld = z.strictObject({
   ...dailyFields,
   ruleset: z.literal('daily-1'),
-  countries: z.record(countryId, dailyCountry),
+  player: previousId,
+  countries: z.record(previousId, dailyCountry),
   reports: z.array(legacyReportSchema).max(HISTORY_LIMIT),
 })
-function consistent(
-  s: Pick<z.infer<typeof oldWorld>, 'date' | 'player' | 'countries' | 'events' | 'reports'>
-) {
+function consistent(s: z.infer<typeof oldWorld> | WorldState) {
+  const player = Object.values(s.countries).find((c) => c.id === s.player)
+  if (!player) return false
   return (
-    countryIds.every((id) => s.countries[id].id === id) &&
-    ledgerMatches(s.reports, monthIndex(s.date), s.countries[s.player].economy.treasury) &&
+    Object.entries(s.countries).every(([id, c]) => c.id === id) &&
+    ledgerMatches(s.reports, monthIndex(s.date), player.economy.treasury) &&
     pendingEvents(s.date).every(
       (e, i) => s.events[i]?.type === e.type && s.events[i]?.dueDay === e.dueDay
     )
   )
 }
 export const dailyWorldSchema = oldWorld.refine(consistent)
-const current = z.strictObject({
+export const v4State = z.strictObject({
   ...dailyFields,
-  ruleset: z.literal(RULESET),
-  countries: z.record(countryId, countryStateSchema),
+  ruleset: z.literal('economy-1'),
+  player: previousId,
+  countries: z.record(previousId, countryStateSchema),
   reports: z.array(reportSchema).max(HISTORY_LIMIT),
   economicStartTurn: amount,
   decisionSerial: amount,
   routes: z.array(routeSchema).max(128),
   history: z.array(historySchema).max(120),
 })
+export const v5State = v4State.extend({
+  ruleset: z.literal('ministry-1'),
+  government: governmentSchema,
+})
+export const v6State = v5State.extend({
+  ruleset: z.literal('science-1'),
+  science: z.record(previousId, nation),
+})
+const current = v5State.extend({
+  player: countryId,
+  countries: z.record(countryId, countryStateSchema),
+  ruleset: z.literal(RULESET),
+  science: scienceSchema,
+  politicalStartTurn: amount,
+  domestic: domesticSchema,
+})
 export type WorldState = z.infer<typeof current>
 export type World = WorldState
-export const worldSchema = current.refine(consistent).refine(economicIntegrity)
+export const worldSchema = current
+  .refine(consistent)
+  .refine(economicIntegrity)
+  .refine(scienceIntegrity)
+  .refine(politicalIntegrity)

@@ -1,7 +1,8 @@
-import { countries, countryIds } from '../../data/countries'
+import { debtLimit } from './budget'
+import { countries, countryIds, addedIds, startingDebt } from '../../data/countries'
 import { byKey, goodIds, goods } from '../../data/resources'
 import { industry, sectors } from '../../data/industries'
-import { monthIndex } from '../calendar'
+import { elapsedDays, monthIndex } from '../calendar'
 import type { World } from '../model'
 import { duration, plantLimit, storageLimit } from './scenario'
 import { routeKey, tradable } from './trade'
@@ -9,6 +10,25 @@ import { outlay, revenue } from './model'
 
 export function economicIntegrity(world: World) {
   const turn = monthIndex(world.date)
+  const { economy: m, tutorial: t } = world.government
+  if (
+    (['budget', 'delegate', 'observe', 'review', 'save', 'done'].includes(t.step) && !t.before) ||
+    t.start > elapsedDays(world.date) ||
+    t.reviewAt > turn + 1 ||
+    m.nextInvestment > turn + 12 ||
+    new Set(m.skip).size !== m.skip.length ||
+    m.log.some(
+      (x) =>
+        x.turn > turn ||
+        (x.type === 'supply' &&
+          (!tradable.includes(x.good) ||
+            x.seller === world.player ||
+            x.cost > x.limit ||
+            !x.cost ||
+            !x.quantity))
+    )
+  )
+    return false
   const count = turn - world.economicStartTurn
   if (
     count < 0 ||
@@ -29,8 +49,10 @@ export function economicIntegrity(world: World) {
     const e = world.countries[id].economy,
       c = countries[id]
     if (
-      (count === 0) !== (e.budget === null) ||
-      e.debt > Math.floor(c.gdp * 0.6) ||
+      (count === 0 || (turn === world.politicalStartTurn && addedIds.some((k) => k === id))) !==
+        (e.budget === null) ||
+      (e.bondBase && e.bondBase !== startingDebt(id)) ||
+      e.debt > debtLimit(id, e) ||
       e.privateCapital > c.monthlyExpenses * 3
     )
       return false
